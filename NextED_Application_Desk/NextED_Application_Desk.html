@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NextED Application Desk</title>
+<style>
+:root{
+  --bg:#f5f6fa; --card:#fff; --ink:#1d2433; --muted:#6b7385; --line:#e4e7ee;
+  --brand:#4f46e5; --brand-soft:#eef0ff; --ok:#0f9d6b; --ok-soft:#e3f6ee;
+  --warn:#d97706; --warn-soft:#fdf3e2; --bad:#dc2626; --bad-soft:#fdeaea; --r:12px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Inter,system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-weight:400}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#4f46e5,#06b6d4);color:#fff;display:grid;place-items:center;font-weight:700}
+header h1{font-size:17px;margin:0}
+header small{color:var(--muted)}
+header .sp{flex:1}
+main{max-width:1240px;margin:0 auto;padding:24px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;cursor:pointer;font-weight:500;transition:.15s}
+.btn:hover{border-color:#c9cee0;background:#fafbff}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.pri:hover{background:#4338ca}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--muted)}
+.btn.ghost:hover{color:var(--bad);background:var(--bad-soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:16px}
+.card h3{margin:0 0 4px;font-size:16px}
+.card .hint{color:var(--muted);font-size:13px;margin:0 0 14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.stat b{font-size:26px;display:block}
+.stat span{color:var(--muted);font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+label.f{display:block;font-size:13px;font-weight:600;margin-bottom:12px}
+label.f span{display:block;margin-bottom:5px}
+label.f em{display:block;font-weight:400;font-style:normal;color:var(--muted);font-size:12px;margin:-3px 0 5px}
+input[type=text],input[type=date],input[type=email],input[type=number],input:not([type]),select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+textarea{min-height:76px;resize:vertical}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:600;padding:8px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td input,td select{padding:6px 8px}
+tr.click{cursor:pointer}
+tr.click:hover td{background:#fafbff}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--brand-soft);color:var(--brand);white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.grey{background:#eef0f4;color:var(--muted)}
+.bar{height:6px;background:#eceef4;border-radius:9px;overflow:hidden;width:120px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#4f46e5,#06b6d4)}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:20px;align-items:start}
+.side{position:sticky;top:76px}
+.steps{list-style:none;margin:0;padding:8px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.steps li{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:8px;cursor:pointer;color:var(--muted);font-weight:500}
+.steps li:hover{background:#f6f7fb}
+.steps li.on{background:var(--brand-soft);color:var(--brand)}
+.steps .n{width:24px;height:24px;border-radius:50%;border:2px solid #d5d9e5;display:grid;place-items:center;font-size:12px;flex:none;background:#fff}
+.steps li.on .n{border-color:var(--brand)}
+.steps li.done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.who{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.who b{display:block;font-size:15px}
+.who small{color:var(--muted)}
+.qsec{border-top:1px solid var(--line);padding-top:16px;margin-top:6px}
+.qsec h4{margin:0 0 10px;font-size:14px;color:var(--brand)}
+.doc{display:grid;grid-template-columns:1fr 160px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.flag{padding:8px 12px;border-radius:8px;margin-bottom:6px;font-size:13px}
+.flag.bad{background:var(--bad-soft);color:#991b1b}
+.flag.warn{background:var(--warn-soft);color:#92400e}
+.flag.ok{background:var(--ok-soft);color:#065f46}
+.cv{background:#fff;border:1px solid var(--line);border-radius:6px;padding:36px 44px;max-width:800px;margin:auto;font-family:Georgia,"Times New Roman",serif;color:#111}
+.cv h1{margin:0;font-size:26px;letter-spacing:.02em}
+.cv .ct{color:#444;font-size:13px;margin:4px 0 14px}
+.cv h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:#4f46e5;border-bottom:1.5px solid #4f46e5;padding-bottom:3px;margin:18px 0 8px;font-family:"Segoe UI",sans-serif}
+.cv p,.cv li{font-size:13.5px;margin:3px 0}
+.cv table td{border:none;padding:3px 0;font-size:13.5px;vertical-align:top}
+.cv .pre{white-space:pre-line}
+/* Europass CV */
+.cv.eu{width:794px;max-width:none;box-sizing:border-box;font-family:"Open Sans","Segoe UI",Arial,sans-serif;color:#3d3d3d;padding:40px 40px 34px;position:relative;font-size:12.5px;line-height:1.55}
+.eu .eu-deco i{position:absolute;background:#82acd9;display:block}
+.eu .eu-deco .t{left:0;right:0;top:0;height:16px}.eu .eu-deco .b{left:0;right:0;bottom:0;height:16px}
+.eu .eu-deco .tl,.eu .eu-deco .tr{top:0;width:10px;height:70px}.eu .eu-deco .bl,.eu .eu-deco .br{bottom:0;width:10px;height:70px}
+.eu .eu-deco .tl,.eu .eu-deco .bl{left:0}.eu .eu-deco .tr,.eu .eu-deco .br{right:0}
+.eu .eu-head{display:flex;gap:32px;align-items:flex-start;margin:4px 0 6px}
+.eu .eu-photo{width:128px;height:128px;border-radius:50%;object-fit:cover;flex:none;border:3px solid #c8c8c8;margin-top:-2px}
+.eu .eu-id{flex:1;min-width:0;padding-top:2px}
+.eu h1{margin:0 0 6px;font-size:21px;color:#0e4c92;font-weight:700;letter-spacing:0;font-family:inherit}
+.eu .eu-line{display:flex;flex-wrap:wrap;gap:2px 14px;margin:3px 0;font-size:12.5px}
+.eu .eu-line{align-items:baseline}
+.eu .eu-line span{display:inline}
+.eu .eu-line span.eu-nw{white-space:nowrap}
+.eu svg{width:13px;height:13px;fill:#0e4c92;vertical-align:-2px;margin-right:5px}
+.eu .eu-line b{margin-right:3px}
+.eu a{color:#0e4c92}
+.eu section{margin-top:16px}
+.eu h2{font-family:inherit;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0;color:#0e3f7c;border-bottom:1px solid #b9bec7;padding-bottom:4px;margin:0 0 10px}
+.eu h4{margin:8px 0 2px;font-size:13.5px;color:#0e5aa7;font-weight:700}
+.eu p{margin:3px 0;font-size:12.5px}
+.eu ul{margin:4px 0 4px 2px;padding-left:22px}.eu li{margin:1px 0;font-size:12.5px}
+.eu .eu-item{margin-bottom:12px;break-inside:avoid}
+.eu .eu-org{display:flex;align-items:center;gap:6px;font-size:13px;color:#333}
+.eu .eu-date{color:#6b6b6b;font-size:12px;margin:2px 0}
+.eu .eu-det{color:#555}.eu .eu-sep{color:#bbb;margin:0 3px}
+.eu .eu-lv{font-size:12px;color:#555}.eu .eu-lv b{color:#444;font-size:11.5px}
+.eu .eu-legend{font-style:italic;color:#777;font-size:11.5px;margin-top:8px}
+.eu .lnk{word-break:break-all}
+.empty{text-align:center;padding:50px 20px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.toolbar input,.toolbar select{width:auto;min-width:200px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 18px;border-radius:9px;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1}
+.modal{position:fixed;inset:0;background:rgba(20,24,40,.45);display:grid;place-items:center;z-index:20}
+.modal .card{width:min(560px,92vw);margin:0}
+.checks label{display:flex;gap:8px;align-items:center;font-weight:400;margin-bottom:6px}
+@media(max-width:900px){.layout,.grid2,.grid3{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.side{position:static}.doc{grid-template-columns:1fr}}
+.save{font-size:12px;color:var(--muted);min-width:70px;text-align:right}.save.bad{color:var(--bad);font-weight:600}
+.uname{font-size:13px;color:var(--muted)}
+.loginwrap{min-height:calc(100vh - 60px);display:grid;place-items:center;padding:20px}
+.loginwrap .card{width:min(420px,94vw)}
+.tabs{display:flex;gap:6px}
+.tabs .btn.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+.pwbox{font:600 20px/1.3 Consolas,monospace;background:#f3f4fa;border:1px dashed #c9cee0;padding:12px;border-radius:8px;text-align:center;margin:8px 0}
+pre.copy{white-space:pre-wrap;background:#f6f7fb;padding:10px;border-radius:8px;font-size:12px;border:1px solid var(--line)}
+.fchip{display:inline-flex;gap:6px;align-items:center;background:#f3f4fa;border:1px solid var(--line);border-radius:8px;padding:3px 6px 3px 9px;margin:0 6px 6px 0;font-size:13px;max-width:100%}
+.fchip a{color:var(--ink);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}.fchip a:hover{color:var(--brand);text-decoration:underline}
+.fchip small{color:var(--muted)}.fchip button{border:0;background:none;color:var(--muted);cursor:pointer;padding:0 2px}.fchip button:hover{color:var(--bad)}
+.dmark{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:132px;height:34px;padding:0 12px;border-radius:9px;font-weight:600;font-size:13px;white-space:nowrap;margin-left:auto}
+.dmark i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px}
+.dmark.ok{background:var(--ok-soft);color:var(--ok)}.dmark.ok i{background:var(--ok)}
+.dmark.warn{background:#fef6dc;color:#a16207}.dmark.warn i{background:#eab308}
+.dmark.bad{background:var(--bad-soft);color:var(--bad)}.dmark.bad i{background:var(--bad)}
+select.st-ok{border-color:#9fdcc4;background:var(--ok-soft)}select.st-warn{border-color:#f3d98a;background:#fffbeb}select.st-bad{border-color:#f3b4b4;background:var(--bad-soft)}
+.btn.wa{}
+.tl{display:flex;gap:0;margin:4px 0 16px;flex-wrap:wrap}
+.tl div{flex:1;min-width:150px;padding:10px 12px;border:1px solid var(--line);background:#fafbfe;font-size:13px}
+.tl div:first-child{border-radius:9px 0 0 9px}.tl div:last-child{border-radius:0 9px 9px 0}
+.tl b{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.tl .on{background:var(--ok-soft);border-color:#9fdcc4}.tl .bad{background:var(--bad-soft);border-color:#f3b4b4}
+.spin{width:18px;height:18px;border:3px solid var(--brand-soft);border-top-color:var(--brand);border-radius:50%;animation:sp 0.8s linear infinite;display:inline-block;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ailog{font-size:13px;color:var(--muted);max-height:220px;overflow:auto;background:#f8f9fc;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-top:10px}
+.ailog div{padding:2px 0}
+table.ai td{font-size:13px;vertical-align:top}table.ai small{color:var(--muted)}
+.aicv{background:var(--brand-soft);border:1px solid #d9dcfb;border-radius:10px;padding:12px 14px;margin-bottom:16px}
+.aicv textarea{background:#fff}
+.chg{font-size:12px;color:var(--muted);margin:4px 0 10px}
+tr.slact td{border-bottom:2px solid var(--line);padding-top:0;padding-bottom:10px}
+textarea.bigprompt{min-height:190px;max-height:60vh;font-size:15px;line-height:1.55;padding:14px 16px;border-radius:14px;border:1px solid #cfd4e2;background:#fff;box-shadow:0 1px 4px rgba(20,24,40,.06);resize:vertical}
+textarea.bigprompt:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.prompthint{font-size:12px;color:var(--muted);margin-top:4px;text-align:right}
+.composer{background:#fff;border:1px solid #cfd4e2;border-radius:16px;padding:10px 12px 8px;box-shadow:0 1px 4px rgba(20,24,40,.06);cursor:text}
+.composer:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.composer textarea.bigprompt{border:0;box-shadow:none;border-radius:0;padding:4px 2px;min-height:96px;resize:none;background:transparent}
+.composer textarea.bigprompt:focus{box-shadow:none}
+.cfiles{display:flex;flex-wrap:wrap;gap:6px}.cfiles:not(:empty){margin-bottom:6px}
+.cfiles .fchip{background:#f3f4fa}
+.cbar{display:flex;align-items:center;gap:10px;border-top:1px solid #eef0f5;padding-top:8px;margin-top:4px;cursor:default}
+.cbtn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--line);background:#fff;font-weight:500;font-size:13px;cursor:pointer;color:var(--ink)}
+.cbtn:hover{background:#f3f4fa;border-color:#c9cee0}
+fieldset.lock{border:0;padding:0;margin:0;min-width:0}
+/* Print: no browser header/footer (date, page title, localhost) — page margin is 0, the white margin comes from
+   repeating spacer rows (table head/foot) so every page of a long CV gets a top and bottom margin */
+#printArea{display:none}
+@page{size:A4;margin:0}
+@media print{
+  html,body{background:#fff!important}
+  body.printing > *:not(#printArea){display:none!important}
+  body.printing #printArea{display:block!important}
+  #printArea table.pt{width:100%;border-collapse:collapse}
+  #printArea table.pt td{padding:0;border:none}
+  #printArea .ps{height:14mm}
+  #printArea .cv{border:none;border-radius:0;max-width:none;margin:0;padding:0 17mm;box-shadow:none}
+  #printArea .cv h2{break-after:avoid}
+  #printArea .cv tr{break-inside:avoid}
+  #printArea .cv p{orphans:3;widows:3}
+  #printArea .cv.eu{padding:0 15mm;width:auto;zoom:1!important}
+  #printArea .cv.eu .eu-deco{display:none}
+  #printArea .eu-fx i{position:fixed;background:#82acd9;display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printArea .eu-fx .t{left:0;right:0;top:0;height:5mm}#printArea .eu-fx .b{left:0;right:0;bottom:0;height:5mm}
+  #printArea .eu-fx .tl,#printArea .eu-fx .tr{top:0;width:3mm;height:24mm}#printArea .eu-fx .bl,#printArea .eu-fx .br{bottom:0;width:3mm;height:24mm}
+  #printArea .eu-fx .tl,#printArea .eu-fx .bl{left:0}#printArea .eu-fx .tr,#printArea .eu-fx .br{right:0}
+  #printArea .eu h2,#printArea .eu h4{break-after:avoid}
+  #printArea .eu-photo{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header id="hdr"><div class="logo">N</div><div><h1>NextED Application Desk</h1><small>Loading…</small></div></header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- Config ---------- */
+const STEPS = [
+  {k:'counselling', t:'Counselling'},
+  {k:'documents', t:'Documents'},
+  {k:'questionnaire', t:'Questionnaire'},
+  {k:'profile', t:'Student Profile'},
+  {k:'cv', t:'CV'},
+  {k:'review', t:'Student Check'},
+  {k:'shortlist', t:'University Shortlist'},
+  {k:'applications', t:'Applications'}
+];
+const DOCS = ['Passport','National ID / Birth Certificate','SSC Certificate & Transcript','HSC Certificate & Transcript',"Bachelor's Certificate & Transcript","Master's Certificate & Transcript",'IELTS / PTE / TOEFL / Duolingo Result','Passport-size Photo','Work Experience / Internship Letters','Recommendation Letters (LOR)','Bank Statement / Solvency Certificate','Sponsor Documents (income, TIN, affidavit)','Statement of Purpose (SOP)','Other Certificates / Awards'];
+const DOC_STATUS = ['Pending','Received','Verified','Not applicable'];
+const APP_STATUS = ['Not started','In progress','Submitted','Conditional offer','Unconditional offer','Rejected','Withdrawn'];
+
+/* Questionnaire — from Student_Profile_Questionnaire_NextED.docx */
+const Q = [
+ {h:'A. Academic Background', f:[
+  ['whyStudy','After completing your last qualification, why did you decide to study further instead of stopping or working full time?'],
+  ['setbacks','Have you ever withdrawn, dropped out, failed, or repeated any course, semester, year or exam? If yes: which, when, what happened, how you recovered.','Be honest — hiding this causes visa refusals.'],
+  ['favCourses','2–3 courses or subjects you enjoyed most or did best in, and why.'],
+  ['thesis','Thesis, final year project, capstone or major assignment — topic, what you did, result.']]},
+ {h:'B. Work Experience & Achievements', f:[
+  ['jobs','Jobs, internships, research assistantships, volunteering (most recent first): title, organization, dates, responsibilities.'],
+  ['achievement','ONE specific achievement / project / problem you solved — with numbers or outcomes.'],
+  ['certs','Certifications, training, publications, conference presentations, competition wins, leadership roles (names & dates).'],
+  ['gaps','Any gaps of 6 months or more? Dates and what you were doing.','Used to prepare interview answers, not to judge.']]},
+ {h:'C. Why This Subject', f:[
+  ['bdAvailable','Is your chosen subject available in Bangladesh? Where, and why not study it here?'],
+  ['bdCompare','Compare Bangladesh vs your chosen country: teaching approach, duration, admission, cost, quality, employer value.'],
+  ['bdLimits','Limitations you have seen in the Bangladeshi education system in your field.']]},
+ {h:'D. Why This Country', f:[
+  ['whyCountry','Why this country over others (Canada, Australia, UK, USA, Germany…)? Name 2 others you considered.'],
+  ['knowCountry','What you know about studying & living there: system, post-study work, safety, climate, cost of living, job market.'],
+  ['research','How exactly did you research this? Specific websites, fairs, people (and relationship), webinars.']]},
+ {h:'E. Why This University', f:[
+  ['uniRank','University world / national ranking (or how it compares to BD universities).'],
+  ['uniLocation','City & region, and why that location suits you.'],
+  ['uniFacilities','Specific facilities that attracted you.'],
+  ['uniKnown','What the university is known for; other universities considered and why this one.']]},
+ {h:'F. Why This Course', f:[
+  ['courseLink','How the course connects to your previous education/work (explain any change of direction).'],
+  ['modules','Modules / specializations from the university website and why each interests you.'],
+  ['duration','Programme length vs similar programmes in Bangladesh / other countries.'],
+  ['accredit','Professional accreditation or recognition, and its job-market benefit.'],
+  ['placement','Internships, placements, co-op, industry projects or thesis offered — how you will use them.']]},
+ {h:'G. Career Plan', f:[
+  ['fieldGrowth','How is your subject growing in Bangladesh vs globally? Demand, market value, prospects.'],
+  ['jobTitles','2–3 job titles you will be eligible for right after graduating.'],
+  ['salaryCompare','Salary & progression: Bangladesh vs abroad, with vs without this foreign qualification.'],
+  ['skillsGain','Specific skills you will gain that you cannot gain from current qualifications.'],
+  ['fiveYears','Where you see yourself in 5–10 years, and your role in your field in Bangladesh.']]},
+ {h:'H. Living Plan', f:[
+  ['accommodation','Where you plan to live (halls / shared / homestay / relative) and researched monthly rent.'],
+  ['monthlyBudget','Estimated monthly budget (rent, food, transport, insurance, other) and how you calculated it.'],
+  ['arrival','Travel to campus and first weeks plan (pickup, bank account, registration, warm clothing).']]},
+ {h:'I. Finance', f:[
+  ['sponsor','Who is funding? Sponsor name, relationship, occupation, annual income.'],
+  ['fundSource','Source of funds: savings, land sale, business, agriculture, rental, loan, provident fund — details.'],
+  ['assets','Family assets (land, property, business, deposits, vehicles) with approximate values.'],
+  ['bankDocs','Bank statement / solvency / loan sanction — what is ready, what is pending.'],
+  ['scholarship','Scholarship / waiver / assistantship applied or awarded — name, amount, status.']]},
+ {h:'J. Ties to Bangladesh', f:[
+  ['responsibilities','Responsibilities towards your family now and in the future.'],
+  ['ownBD','What you own or hold in Bangladesh (property, business, job to return to, registration).'],
+  ['returnReasons','Specific career and family reasons for returning after your studies.']]},
+ {h:'K. Travel & Test History', f:[
+  ['historyDetails','Details for any ticked box: country, visa category, date, outcome, refusal reason; test date & band scores; family abroad.','Never hide a previous refusal.'],
+  ['anythingElse','Anything else — background, challenges overcome, health matters, motivation — to include in your letter?']]}
+];
+const CHECKS = [
+  ['travelled','Travelled outside Bangladesh before'],
+  ['visaBefore','Applied for any visa before'],
+  ['refused','Had a visa refused or withdrawn'],
+  ['overstay','Overstayed a visa / refused entry'],
+  ['familyAbroad','Family members living/studying/working abroad'],
+  ['englishTest','Taken IELTS / PTE / TOEFL / Duolingo']
+];
+
+/* ---------- State ---------- */
+let ME = null;                 // logged-in user {id,name,username,role}
+let MINE = null;               // student's own data (student login)
+let db = {students:[]};        // all students (admin login)
+let view = {page:'dash', id:null, step:'counselling', q:'', stage:'', tab:'form'};
+const TKEY = 'nexted_desk2_token';
+const uid = ()=>Math.random().toString(36).slice(2,10);
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cur = ()=> ME && ME.role==='student' ? MINE : db.students.find(s=>s.id===view.id);
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('show'),2600); }
+function daysLeft(d){ if(!d) return null; const t=new Date(); t.setHours(0,0,0,0); return Math.round((new Date(d)-t)/864e5); }
+function today(){ return new Date().toISOString().slice(0,10); }
+function fmtDT(d){ if(!d) return ''; const x=new Date(d); return isNaN(x)? d : x.toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}); }
+
+/* ---------- Server API ---------- */
+async function api(method, url, body){
+  const r = await fetch('/api/'+url, {method, headers:{'Content-Type':'application/json','Authorization':'Bearer '+(localStorage.getItem(TKEY)||'')}, body: body===undefined? undefined : JSON.stringify(body)});
+  let j=null; try{ j=await r.json(); }catch(e){}
+  if(!r.ok){ const e=new Error((j&&j.error)||('Server error '+r.status)); e.status=r.status; e.data=j; if(r.status===401 && url!=='login'){ localStorage.removeItem(TKEY); } throw e; }
+  return j;
+}
+
+/* ---------- Saving (automatic) ---------- */
+let saveT, dirty=new Set(), saving=false;
+function setSave(t,badState){ const e=document.getElementById('saveSt'); if(e){ e.textContent=t; e.classList.toggle('bad',!!badState); } }
+function save(){
+  clearTimeout(saveT);
+  if(ME && ME.role==='student'){ if(MINE && MINE.qStatus!=='submitted'){ setSave('Saving…'); saveT=setTimeout(saveMine,700); } return; }
+  const s=cur(); if(s) dirty.add(s.id); setSave('Saving…'); saveT=setTimeout(flushSaves,500);
+}
+async function flushSaves(){
+  clearTimeout(saveT);
+  if(saving){ saveT=setTimeout(flushSaves,300); return; }
+  if(!dirty.size){ return; }
+  saving=true;
+  try{
+    for(const id of [...dirty]){
+      dirty.delete(id); const s=db.students.find(x=>x.id===id); if(!s) continue;
+      try{ const r=await api('PUT','students/'+encodeURIComponent(id),{student:s}); s.v=r.v; s.updatedAt=r.updatedAt; }
+      catch(e){
+        if(e.status===409 && e.data && e.data.student){ const i=db.students.findIndex(x=>x.id===id); db.students[i]=e.data.student; toast(e.message); render(); }
+        else if(e.status===404){ db.students=db.students.filter(x=>x.id!==id); }
+        else { dirty.add(id); throw e; }
+      }
+    }
+    setSave('All saved ✓');
+  }catch(e){ setSave('Not saved!',true); toast('Could not save: '+e.message); saveT=setTimeout(flushSaves,5000); }
+  finally{ saving=false; }
+}
+async function saveMine(submit){
+  clearTimeout(saveT);
+  const s=MINE; if(!s) return;
+  try{
+    const r=await api('PUT','mine/questionnaire',{q:s.q,edu:s.edu,companies:s.companies,family:s.family,checks:s.checks,english:s.english,submit:!!submit});
+    s.qStatus=r.qStatus; s.qSubmittedAt=r.qSubmittedAt; setSave('Draft saved ✓'); return true;
+  }catch(e){ setSave('Not saved!',true); toast(e.message); return false; }
+}
+window.addEventListener('beforeunload', e=>{ if(dirty.size||saving){ flushSaves(); e.preventDefault(); e.returnValue=''; } });
+
+function progress(s){ return STEPS.filter(x=>s.done[x.k]).length; }
+function stageName(s){ const n=STEPS.find(x=>!s.done[x.k]); return n? n.t : 'Completed'; }
+
+/* ---------- Generic binding: data-k="path.to.value" ---------- */
+function setPath(obj, path, val){
+  const p = path.split('.'); let o = obj;
+  for(let i=0;i<p.length-1;i++){ if(o[p[i]]==null) o[p[i]] = /^\d+$/.test(p[i+1])?[]:{}; o=o[p[i]]; }
+  o[p[p.length-1]] = val;
+}
+function getPath(obj, path){ return path.split('.').reduce((o,k)=>o==null?undefined:o[k], obj); }
+document.addEventListener('input', e=>{
+  const k = e.target.dataset.k; if(!k) return; const s = cur(); if(!s) return;
+  setPath(s, k, e.target.type==='checkbox'? e.target.checked : e.target.value);
+  if(k==='review.status' && e.target.value==='Sent to student'){ s.review.sent=today(); s.review.approved=''; }
+  save();
+  if(e.target.dataset.live) liveUpdate();
+});
+document.addEventListener('change', e=>{ if(e.target.dataset.k==='review.status'){ const s=cur(); if(s && e.target.value==='Sent to student'){ s.review.sent=today(); s.review.approved=''; save(); } } if(e.target.dataset.rerender) render(); });
+const inp = (k, ph='', type='text', extra='') => { const v=getPath(cur(),k); return `<input type="${type}" data-k="${k}" value="${esc(v)}" placeholder="${esc(ph)}" ${extra}>`; };
+const ta  = (k, ph='', rows=3) => `<textarea data-k="${k}" rows="${rows}" placeholder="${esc(ph)}">${esc(getPath(cur(),k))}</textarea>`;
+const sel = (k, opts, extra='') => { const v=getPath(cur(),k); return `<select data-k="${k}" ${extra}>${opts.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`; };
+const field = (label, html, hint='') => `<label class="f"><span>${label}</span>${hint?`<em>${hint}</em>`:''}${html}</label>`;
+
+/* ---------- Router ---------- */
+function go(page, id, step){
+  const leavingStudent = view.page==='student' && page!=='student';
+  view.page=page; if(id) view.id=id; if(step) view.step=step;
+  render(); window.scrollTo(0,0);
+  if(leavingStudent || page==='dash') refreshList();
+  watchReview(); if(view.page==='student' && view.step==='review') refreshCurrent(false);
+}
+async function refreshList(){
+  try{ await flushSaves(); db.students = await api('GET','students'); if(view.page==='dash') render(); }
+  catch(e){ if(e.status===401) return logoutLocal(); toast(e.message); }
+}
+function header(){
+  const h=document.getElementById('hdr');
+  const brand=`<div class="logo">N</div><div><h1>NextED Application Desk</h1><small>${ME&&ME.role==='student'?'Student portal':'Counselling → Profile → CV → Shortlist → Apply'}</small></div><div class="sp"></div>`;
+  if(!ME){ h.innerHTML=brand; return; }
+  if(ME.role==='admin') h.innerHTML=brand+`<span class="save" id="saveSt"></span>
+    <button class="btn sm" onclick="go('dash')">Dashboard</button><button class="btn sm" onclick="go('team')">Team & Backup</button>
+    <span class="uname">${esc(ME.name)}</span><button class="btn sm" onclick="changePw()">Password</button><button class="btn sm" onclick="logout()">Log out</button>`;
+  else h.innerHTML=brand+`<span class="save" id="saveSt"></span><div class="tabs"><button class="btn sm ${view.tab==='form'?'on':''}" onclick="view.tab='form';render()">Questionnaire</button><button class="btn sm ${view.tab==='cv'?'on':''}" onclick="view.tab='cv';render()">Check your CV${MINE&&MINE.review.status==='Sent to student'?' 🔴':''}</button></div>
+    <span class="uname">${esc(ME.name)}</span><button class="btn sm" onclick="changePw()">Password</button><button class="btn sm" onclick="logout()">Log out</button>`;
+}
+function render(){
+  header();
+  const app=document.getElementById('app');
+  if(!ME){ app.innerHTML=loginPage(); return; }
+  if(ME.role==='student'){ app.innerHTML = view.tab==='cv'? studentCV() : studentForm(); if(view.tab!=='cv') setTimeout(maybeAskPdf,0); return; }
+  app.innerHTML = view.page==='team'? teamPage() : view.page==='dash'? dash() : studentPage();
+  if(view.page==='team') loadTeam();
+  if(view.page==='student' && view.step==='questionnaire') setTimeout(maybeAskPdf,0);
+  if(!(view.page==='student' && view.step==='review')) { clearInterval(reviewPoll); reviewPoll=null; }
+}
+
+/* ---------- Login ---------- */
+let SETUP=false;
+function loginPage(){
+  if(SETUP) return `<div class="loginwrap"><div class="card"><h3>Create the first admin account</h3><p class="hint">One-time setup. Add other team members later from “Team & Backup”.</p>
+    <label class="f"><span>Your name</span><input id="lN"></label><label class="f"><span>Username</span><input id="lU" autocapitalize="off" placeholder="e.g. admin"></label>
+    <label class="f"><span>Password (min 6)</span><input id="lP" type="password"></label><div class="err" id="lE"></div>
+    <button class="btn pri" style="width:100%" onclick="doSetup()">Create admin & log in</button></div></div>`;
+  return `<div class="loginwrap"><form class="card" onsubmit="event.preventDefault();doLogin()"><h3>Log in</h3><p class="hint">Admin team and students use this same page.</p>
+    <label class="f"><span>Username</span><input id="lU" autocapitalize="off" autocomplete="username"></label>
+    <label class="f"><span>Password</span><input id="lP" type="password" autocomplete="current-password"></label><div class="err" id="lE"></div>
+    <button class="btn pri" style="width:100%" id="lB">Log in</button></form></div>`;
+}
+async function afterLogin(r){
+  localStorage.setItem(TKEY, r.token); ME=r.user; SETUP=false;
+  if(ME.role==='student'){ MINE=await api('GET','mine'); view.tab='form'; }
+  else { db.students=await api('GET','students'); view.page='dash'; }
+  render();
+}
+async function doLogin(){
+  const b=document.getElementById('lB'); b.disabled=true;
+  try{ await afterLogin(await api('POST','login',{username:document.getElementById('lU').value, password:document.getElementById('lP').value})); }
+  catch(e){ document.getElementById('lE').textContent=e.message; } finally{ b.disabled=false; }
+}
+async function doSetup(){
+  try{ await afterLogin(await api('POST','setup',{name:document.getElementById('lN').value.trim(), username:document.getElementById('lU').value, password:document.getElementById('lP').value})); }
+  catch(e){ document.getElementById('lE').textContent=e.message; }
+}
+function logoutLocal(){ localStorage.removeItem(TKEY); ME=null; MINE=null; db={students:[]}; render(); }
+async function logout(){ await flushSaves(); try{ await api('POST','logout',{}); }catch(e){} logoutLocal(); }
+function changePw(){
+  const m=modal(`<h3>Change password</h3><label class="f"><span>Current password</span><input type="password" id="oP"></label>
+    <label class="f"><span>New password (min 6)</span><input type="password" id="nP1"></label><label class="f"><span>Repeat new password</span><input type="password" id="nP2"></label>
+    <div class="err" id="pE"></div><div class="row" style="justify-content:flex-end"><button class="btn" data-close>Cancel</button><button class="btn pri" id="pS">Save</button></div>`);
+  m.querySelector('#pS').onclick=async()=>{
+    const n=m.querySelector('#nP1').value; if(n!==m.querySelector('#nP2').value){ m.querySelector('#pE').textContent='New passwords do not match'; return; }
+    try{ await api('POST','password',{oldPassword:m.querySelector('#oP').value,newPassword:n}); m.remove(); toast('Password changed'); }catch(e){ m.querySelector('#pE').textContent=e.message; }
+  };
+}
+function modal(html, wide){
+  const m=document.createElement('div'); m.className='modal'; m.innerHTML=`<div class="card" ${wide?'style="width:min(1150px,96vw);max-height:92vh;overflow:auto"':''}>${html}</div>`;
+  m.addEventListener('mousedown',e=>{ if(e.target===m && !m.dataset.busy) m.remove(); });
+  document.body.appendChild(m); m.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>m.remove()); return m;
+}
+function loginMessage(s,pw){ return `NextED Application Desk login\nLink: ${location.origin}\nUsername: ${s.username}\nPassword: ${pw}\n\nPlease log in, fill in your Student Profile Questionnaire and submit it. You can change your password after logging in.`; }
+function showPassword(s,pw,title){
+  const txt=loginMessage(s,pw);
+  const m=modal(`<h3>${esc(title)}</h3><p class="hint">Login for <b>${esc(s.name)}</b>. The password is shown <b>only once</b> — copy it now and send it to the student.</p>
+    <div class="pwbox">${esc(s.username)} / ${esc(pw)}</div><pre class="copy">${esc(txt)}</pre>
+    <div class="row" style="justify-content:flex-end"><button class="btn" id="cpM">📋 Copy message</button><button class="btn pri" data-close>Done</button></div>`);
+  m.querySelector('#cpM').onclick=()=>copyText(txt,'Copied — send it on WhatsApp / email');
+  return m;
+}
+
+/* ---------- Dashboard ---------- */
+function dash(){
+  const S = db.students;
+  const allApps = S.flatMap(s=>s.shortlist.map(u=>({...u, sname:s.name, sid:s.id})));
+  const submitted = allApps.filter(a=>['Submitted','Conditional offer','Unconditional offer'].includes(a.status)).length;
+  const offers = allApps.filter(a=>/offer/i.test(a.status||'')).length;
+  const upcoming = allApps.filter(a=>{const d=daysLeft(a.deadline); return d!==null && d>=0 && d<=30 && !['Submitted','Conditional offer','Unconditional offer','Rejected','Withdrawn'].includes(a.status);})
+    .sort((a,b)=>new Date(a.deadline)-new Date(b.deadline));
+  let list = S.filter(s=> (s.name+' '+s.phone+' '+(s.q.targetCountry||'')).toLowerCase().includes(view.q.toLowerCase()) && (!view.stage || stageName(s)===view.stage));
+  return `
+  <div class="stats">
+    <div class="stat"><b>${S.length}</b><span>Total students</span></div>
+    <div class="stat"><b>${S.filter(s=>s.done.profile&&!s.done.review).length}</b><span>Waiting for CV check</span></div>
+    <div class="stat"><b>${submitted}</b><span>Applications submitted</span></div>
+    <div class="stat"><b>${offers}</b><span>Offers received</span></div>
+  </div>
+  ${upcoming.length?`<div class="card"><h3>⏰ Deadlines in next 30 days</h3><p class="hint">Not yet submitted</p>
+    <table><tr><th>Student</th><th>University</th><th>Course</th><th>Deadline</th><th>Status</th></tr>
+    ${upcoming.map(a=>{const d=daysLeft(a.deadline);return `<tr class="click" onclick="go('student','${a.sid}','applications')"><td>${esc(a.sname)}</td><td>${esc(a.uni)}</td><td>${esc(a.course)}</td><td><span class="pill ${d<=7?'bad':'warn'}">${esc(a.deadline)} · ${d}d left</span></td><td>${esc(a.status||'Not started')}</td></tr>`}).join('')}
+    </table></div>`:''}
+  <div class="card">
+    <div class="toolbar">
+      <h3 style="margin:0;flex:1">Students</h3>
+      <input placeholder="Search name, phone, country…" value="${esc(view.q)}" oninput="view.q=this.value;render();this.focus();this.setSelectionRange(99,99)">
+      <select onchange="view.stage=this.value;render()"><option value="">All stages</option>${[...STEPS.map(x=>x.t),'Completed'].map(t=>`<option ${t===view.stage?'selected':''}>${t}</option>`).join('')}</select>
+      <button class="btn pri" onclick="openNew()">+ New student</button>
+    </div>
+    ${list.length? `<table><tr><th>Name</th><th>Level</th><th>Target country</th><th>Counsellor</th><th>Current step</th><th>Progress</th><th></th></tr>
+      ${list.map(s=>{const p=progress(s);return `<tr class="click" onclick="go('student','${s.id}','${(STEPS.find(x=>!s.done[x.k])||STEPS[7]).k}')">
+        <td><b>${esc(s.name)}</b><br><small style="color:var(--muted)">@${esc(s.username||'')}${s.phone?' · '+esc(s.phone):''}</small><div style="margin-top:3px">${s.qStatus==='submitted'?'<span class="pill ok">Form ✓</span>':'<span class="pill grey">Form draft</span>'} ${(s.review||{}).status==='Changes requested'?'<span class="pill bad">CV changes</span>':(s.review||{}).status==='Approved by student'?'<span class="pill ok">CV ✓</span>':(s.review||{}).status==='Sent to student'?'<span class="pill">CV with student</span>':''}</div></td><td>${esc(s.level)}</td><td>${esc(s.q.targetCountry||'—')}</td><td>${esc(s.counsellor||'—')}</td>
+        <td><span class="pill ${p===8?'ok':''}">${stageName(s)}</span></td>
+        <td><div class="bar"><i style="width:${p/8*100}%"></i></div><small style="color:var(--muted)">${p}/8</small></td>
+        <td><button class="btn ghost sm" onclick="event.stopPropagation();delStudent('${s.id}')">Delete</button></td></tr>`}).join('')}</table>`
+      : `<div class="empty">No students yet. Click <b>+ New student</b> after the counselling session.</div>`}
+  </div>`;
+}
+function openNew(){
+  const m=modal(`<h3>New student</h3><p class="hint">Create after the first counselling session. A login is created for the student.</p>
+   <div class="grid2">
+    <label class="f"><span>Full name</span><input id="nN"></label>
+    <label class="f"><span>Login username</span><input id="nU" autocapitalize="off" placeholder="e.g. rahim01"></label>
+    <label class="f"><span>Phone</span><input id="nP"></label>
+    <label class="f"><span>Email</span><input id="nE"></label>
+    <label class="f"><span>Level</span><select id="nL"><option>Bachelor's</option><option>Master's</option><option>Foundation</option><option>MBA</option><option>PhD</option></select></label>
+    <label class="f"><span>Counsellor</span><input id="nC" value="${esc(ME.name)}"></label>
+   </div><div class="err" id="nErr"></div>
+   <div class="row" style="justify-content:flex-end"><button class="btn" data-close>Cancel</button><button class="btn pri" id="nGo">Create</button></div>`);
+  const nN=m.querySelector('#nN'), nU=m.querySelector('#nU'); nN.focus();
+  nN.oninput=()=>{ if(!nU.dataset.t) nU.value=nN.value.toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,14); };
+  nU.oninput=()=>nU.dataset.t='1';
+  m.querySelector('#nGo').onclick=async()=>{
+    const name=nN.value.trim(); if(!name){ m.querySelector('#nErr').textContent='Name is required'; return; }
+    try{
+      const r=await api('POST','students',{name, username:nU.value, phone:m.querySelector('#nP').value.trim(), email:m.querySelector('#nE').value.trim(), level:m.querySelector('#nL').value, counsellor:m.querySelector('#nC').value.trim()});
+      db.students.unshift(r.student); m.remove(); view.page='student'; view.id=r.student.id; view.step='counselling'; render();
+      showPassword(r.student, r.password, 'Student created');
+    }catch(e){ m.querySelector('#nErr').textContent=e.message; }
+  };
+}
+async function delStudent(id){
+  const s=db.students.find(x=>x.id===id); if(!s) return;
+  if(!confirm(`Delete ${s.name} and all their data? This cannot be undone.`)) return;
+  try{ await api('DELETE','students/'+encodeURIComponent(id)); dirty.delete(id); db.students=db.students.filter(x=>x.id!==id); if(view.page!=='dash') go('dash'); else render(); toast('Deleted'); }
+  catch(e){ toast(e.message); }
+}
+async function resetPw(){
+  const s=cur(); if(!confirm(`Create a new password for ${s.name}? The old one will stop working.`)) return;
+  try{ const r=await api('POST','students/'+encodeURIComponent(s.id)+'/reset-password',{}); showPassword(s,r.password,'New password'); }catch(e){ toast(e.message); }
+}
+function reopenForm(){ const s=cur(); s.qStatus='draft'; save(); render(); toast('Form reopened — the student can edit again'); }
+function markSubmitted(){ const s=cur(); s.qStatus='submitted'; save(); render(); }
+
+/* ---------- Student page ---------- */
+function studentPage(){
+  const s=cur(); if(!s){ view.page='dash'; return dash(); }
+  const i=STEPS.findIndex(x=>x.k===view.step);
+  return `<div class="layout">
+   <aside class="side">
+    <div class="who"><b>${esc(s.name)}</b><small>${esc(s.level)} · ${esc(s.q.targetCountry||'Country TBD')} · ${progress(s)}/8 done</small>
+      <div style="margin-top:8px;font-size:12px;color:var(--muted)">Login: <b>@${esc(s.username||'')}</b> · <a href="#" onclick="event.preventDefault();resetPw()">Reset password</a></div>
+      <div style="margin-top:6px">${s.qStatus==='submitted'?'<span class="pill ok">Form submitted</span>':'<span class="pill grey">Form not submitted</span>'}</div></div>
+    <ul class="steps">${STEPS.map((x,j)=>`<li class="${x.k===view.step?'on':''} ${s.done[x.k]?'done':''}" onclick="go('student',null,'${x.k}')"><span class="n">${s.done[x.k]?'✓':j+1}</span>${x.t}</li>`).join('')}</ul>
+    <button class="btn" style="width:100%;margin-top:10px" onclick="go('dash')">← All students</button>
+    <button class="btn ghost sm" style="width:100%;margin-top:6px" onclick="delStudent('${s.id}')">Delete student</button>
+   </aside>
+   <section>
+    ${({counselling:stCounselling, documents:stDocs, questionnaire:stQ, profile:stProfile, cv:stCV, review:stReview, shortlist:stShortlist, applications:stApps})[view.step](s)}
+    <div class="row" style="justify-content:space-between;margin-top:4px">
+      <button class="btn" ${i===0?'disabled':''} onclick="go('student',null,'${STEPS[Math.max(0,i-1)].k}')">← Back</button>
+      <div class="row">
+        <button class="btn ${s.done[view.step]?'':'ok'}" onclick="toggleDone()">${s.done[view.step]?'Mark as not done':'✓ Mark step complete'}</button>
+        ${i<7?`<button class="btn pri" onclick="go('student',null,'${STEPS[i+1].k}')">Next: ${STEPS[i+1].t} →</button>`:''}
+      </div>
+    </div>
+   </section></div>`;
+}
+function toggleDone(){ const s=cur(); s.done[view.step]=!s.done[view.step]; save(); render(); }
+
+/* 1. Counselling */
+function stCounselling(){
+  return `<div class="card"><h3>1 · Counselling session</h3><p class="hint">Record what was discussed in the first meeting.</p>
+   <div class="grid3">${field('Session date', inp('counselling.date','','date'))}${field('Counsellor', inp('counselling.counsellor'))}${field('Level', sel('level',["Bachelor's","Master's",'Foundation','MBA','PhD']))}</div>
+   <div class="grid3">${field('Preferred countries', inp('counselling.countries','UK, Canada, Australia…'))}${field('Preferred subject', inp('counselling.subject','e.g. Computer Science'))}${field('Budget (per year)', inp('counselling.budget','e.g. BDT 25 lakh'))}</div>
+   <div class="grid3">${field('Phone', inp('phone'))}${field('Email', inp('email'))}${field('Target intake', inp('counselling.intake','e.g. Sept 2027'))}</div>
+   ${field('Counselling notes', ta('counselling.notes','Student background, concerns, advice given, next steps…',5))}
+  </div>`;
+}
+/* 2. Documents */
+function stDocs(s){
+  const got = DOCS.filter(d=>['Received','Verified','Not applicable'].includes((s.docs[d]||{}).status)).length;
+  if(!FILES[s.id]) loadFiles(s.id);
+  return `<div class="card"><h3>2 · Document collection</h3><p class="hint">${got}/${DOCS.length} collected. Upload the PDF (or JPG / PNG, max 15 MB each) for each document. Mark N/A for anything that doesn't apply.</p>
+   ${DOCS.map((d,j)=>{const st=(s.docs[d]||{}).status||'Pending';return `<div class="doc"><div><b>${esc(d)}</b></div>
+     <div>${`<select class="st-${docMark(st)[0]}" data-k="docs.${d}.status" data-rerender="1">${DOC_STATUS.map(o=>`<option ${o===st?'selected':''}>${o}</option>`).join('')}</select>`}</div>
+     <div><div>${fileChips(s.id,d)}</div>
+       <div class="row" style="gap:8px;flex-wrap:nowrap"><label class="btn sm" style="white-space:nowrap">📎 Upload PDF<input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple hidden onchange="uploadDocs(${j},this)"></label>
+       ${(()=>{const m=docMark(st);return `<span class="dmark ${m[0]}" title="${esc(st)}"><i>${m[1]}</i>${m[2]}</span>`;})()}</div></div></div>`}).join('')}
+   ${(()=>{const F=FILES[s.id]; const other=F&&!F.loading?F.list.filter(f=>!DOCS.includes(f.doc)):[]; return other.length?`<div class="doc"><div><b>Other files</b><br><small style="color:var(--muted)">e.g. questionnaire PDF</small></div><div></div><div>${[...new Set(other.map(f=>f.doc))].map(d=>fileChips(s.id,d)).join('')}</div></div>`:'';})()}
+  </div>`;
+}
+// status -> [colour, icon, text]: Pending = yellow, Received/Verified = green ✓, Not applicable = red ✗
+function docMark(st){
+  if(st==='Received') return ['ok','✓','Received'];
+  if(st==='Verified') return ['ok','✓','Verified'];
+  if(st==='Not applicable') return ['bad','✗','Not applicable'];
+  return ['warn','!','Not given yet'];
+}
+/* uploaded files */
+const FILES = {};
+const fmtSize = n => n>=1048576 ? (n/1048576).toFixed(1)+' MB' : Math.max(1,Math.round(n/1024))+' KB';
+async function loadFiles(sid){
+  FILES[sid]={loading:true,list:[]};
+  try{ FILES[sid]={list:await api('GET','students/'+encodeURIComponent(sid)+'/files')}; }
+  catch(e){ FILES[sid]={list:[],err:e.message}; }
+  if(view.page==='student' && view.step==='documents' && view.id===sid) render();
+}
+function fileChips(sid,doc){
+  const F=FILES[sid]; if(!F||F.loading) return '<small style="color:var(--muted)">Loading files…</small>';
+  if(F.err) return `<small style="color:var(--bad)">${esc(F.err)}</small>`;
+  return F.list.filter(f=>f.doc===doc).map(f=>`<span class="fchip" title="${esc(f.name)} · uploaded ${esc(fmtDT(f.created_at))}${f.uploaded_by?' by '+esc(f.uploaded_by):''}"><a href="#" onclick="event.preventDefault();openFile('${f.id}')">${f.mime==='application/pdf'?'📄':'🖼️'} ${esc(f.name)}</a><small>${fmtSize(f.size)}</small><button title="Delete file" onclick="delFile('${sid}','${f.id}')">✕</button></span>`).join('');
+}
+async function uploadDocs(j, input){
+  const s=cur(), d=DOCS[j], list=[...input.files]; input.value='';
+  if(!s || !list.length) return;
+  let ok=0;
+  for(const f of list){
+    if(!/\.(pdf|jpe?g|png)$/i.test(f.name)){ toast(f.name+': only PDF, JPG or PNG'); continue; }
+    if(f.size>15*1048576){ toast(f.name+' is too big (max 15 MB)'); continue; }
+    toast('Uploading '+f.name+'…');
+    try{
+      const r=await fetch('/api/students/'+encodeURIComponent(s.id)+'/files',{method:'POST',body:f,headers:{'Content-Type':'application/octet-stream','Authorization':'Bearer '+(localStorage.getItem(TKEY)||''),'X-File-Name':encodeURIComponent(f.name),'X-Doc':encodeURIComponent(d)}});
+      const j2=await r.json().catch(()=>null);
+      if(!r.ok) throw new Error((j2&&j2.error)||('Upload failed ('+r.status+')'));
+      (FILES[s.id]=FILES[s.id]&&!FILES[s.id].loading?FILES[s.id]:{list:[]}).list.push(j2); ok++;
+    }catch(e){ toast(f.name+': '+e.message); }
+  }
+  if(ok){
+    if(((s.docs[d]||{}).status||'Pending')==='Pending'){ setPath(s,'docs.'+d+'.status','Received'); save(); }
+    toast(ok+' file'+(ok>1?'s':'')+' uploaded ✓'); render();
+  }
+}
+async function openFile(id){
+  const w=window.open('','_blank');
+  try{
+    const r=await fetch('/api/files/'+encodeURIComponent(id),{headers:{'Authorization':'Bearer '+(localStorage.getItem(TKEY)||'')}});
+    if(!r.ok){ const j=await r.json().catch(()=>null); throw new Error((j&&j.error)||'Could not open file'); }
+    const url=URL.createObjectURL(await r.blob());
+    if(w) w.location.href=url; else location.href=url;
+    setTimeout(()=>URL.revokeObjectURL(url),120000);
+  }catch(e){ if(w) w.close(); toast(e.message); }
+}
+async function delFile(sid,id){
+  const f=(FILES[sid]||{list:[]}).list.find(x=>x.id===id);
+  if(!confirm(`Delete "${f?f.name:'this file'}"? This cannot be undone.`)) return;
+  try{ await api('DELETE','files/'+encodeURIComponent(id)); FILES[sid].list=FILES[sid].list.filter(x=>x.id!==id); render(); toast('File deleted'); }
+  catch(e){ toast(e.message); }
+}
+/* 3. Questionnaire */
+function rowTable(arrKey, cols, label){
+  const s=cur(); const arr=s[arrKey];
+  return `<table><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}<th></th></tr>
+   ${arr.map((r,j)=>`<tr>${cols.map(c=>`<td>${inp(`${arrKey}.${j}.${c[0]}`, c[2]||'')}</td>`).join('')}<td><button class="btn ghost sm" onclick="cur().${arrKey}.splice(${j},1);save();render()">✕</button></td></tr>`).join('')}
+  </table><button class="btn sm" style="margin-top:8px" onclick="cur().${arrKey}.push({});save();render()">+ Add ${label}</button>`;
+}
+function qFilled(s){ const all=Q.flatMap(x=>x.f); return all.filter(f=>(s.q[f[0]]||'').trim()).length+'/'+all.length; }
+function stQ(s){
+  const student = ME.role==='student', locked = student && s.qStatus==='submitted';
+  const top = student
+    ? (locked ? `<div class="flag ok">✓ Submitted on ${esc(fmtDT(s.qSubmittedAt))}. Thank you! If something must change, contact your NextED counsellor.</div>`
+              : `<p class="hint">Please answer every question in your own words, with as much real detail as you can (names, dates, numbers). If a question does not apply, write “Not applicable”. Your answers save automatically — you can come back later. Click <b>Submit</b> at the bottom when everything is complete. ${qFilled(s)} long answers filled.</p>`)
+    : `<p class="hint">Fill with the student (or type their answers). ${qFilled(s)} long answers filled. Saves automatically.</p>
+       <div class="row" style="margin-bottom:10px">${s.qStatus==='submitted'?`<span class="pill ok">Submitted by student ${esc(fmtDT(s.qSubmittedAt))}</span><button class="btn sm" onclick="reopenForm()">Reopen for student to edit</button>`:`<span class="pill grey">Not submitted yet</span><button class="btn sm" onclick="markSubmitted()">Mark as submitted</button>`}</div>`;
+  const pdfBtn = locked ? '' : `<div class="row" style="margin-bottom:12px;padding:10px 12px;background:var(--brand-soft);border-radius:9px"><span style="flex:1;font-size:13px">Have the questionnaire already filled in as a PDF? Upload it and the answers fill in automatically.</span><label class="btn sm pri">📄 Fill from PDF<input type="file" accept=".pdf,application/pdf" hidden onchange="importPdf(this.files[0]);this.value=''"></label></div>`;
+  return `<div class="card"><h3>${student?'Student Profile Questionnaire':'3 · Student Profile Questionnaire'}</h3>${top}${pdfBtn}<fieldset class="lock" ${locked?'disabled':''}>
+   <div class="qsec" style="border:none;padding:0"><h4>Personal details</h4>
+    <div class="grid2">${field('Full name (as per passport)',inp('q.fullName'))}${field('Date of birth',inp('q.dob','','date'))}${field('Phone',inp('q.phone'))}${field('Email',inp('q.email'))}${field('Present address',inp('q.address'))}${field('Passport number',inp('q.passport'))}${field('Target country',inp('q.targetCountry'))}${field('Target intake',inp('q.intake','e.g. Fall 2027'))}${field('Target university',inp('q.targetUni'))}${field('Target course / programme',inp('q.targetCourse'))}</div>
+   </div>
+   <div class="qsec"><h4>Education (SSC onwards — include unfinished courses)</h4>
+    ${rowTable('edu',[['level','Level','SSC / HSC / BSc'],['inst','Institution & Board/University'],['subject','Subject / Major'],['years','Years','2018–2020'],['result','Result','GPA 5.00']],'qualification')}
+   </div>
+   ${Q.map(sec=>`<div class="qsec"><h4>${sec.h}</h4>${sec.f.map(f=>field(f[1], ta('q.'+f[0]), f[2]||'')).join('')}
+     ${sec.h.startsWith('G')?`<label class="f"><span>Target companies & current salaries</span><em>LinkedIn, Glassdoor, BDJobs — write currency clearly</em></label>${rowTable('companies',[['company','Company'],['country','Country'],['role','Target role'],['salary','Salary'],['source','Source']],'company')}`:''}
+     ${sec.h.startsWith('J')?`<label class="f" style="margin-top:8px"><span>Family members in Bangladesh</span></label>${rowTable('family',[['rel','Relationship'],['age','Age'],['occ','Occupation & employer'],['city','City / District']],'family member')}`:''}
+     ${sec.h.startsWith('K')?`<div class="checks" style="margin-bottom:12px">${CHECKS.map(c=>`<label><input type="checkbox" data-k="checks.${c[0]}" ${s.checks[c[0]]?'checked':''}> ${c[1]}</label>`).join('')}</div>
+       <div class="grid3">${field('English test',sel('english.test',['','IELTS','PTE','TOEFL','Duolingo']))}${field('Overall score',inp('english.overall','e.g. 6.5'))}${field('Band scores (L/R/W/S)',inp('english.bands','7 / 6.5 / 6 / 6.5'))}</div>`:''}
+   </div>`).join('')}
+  </fieldset>
+  ${student && !locked ? `<div class="row" style="justify-content:flex-end;margin-top:16px;border-top:1px solid var(--line);padding-top:16px"><button class="btn" onclick="saveMine().then(ok=>ok&&toast('Draft saved'))">Save draft</button><button class="btn pri" onclick="submitForm()">Submit form ✓</button></div>`:''}
+  </div>`;
+}
+/* 4. Profile */
+function flags(s){
+  const F=[];
+  const missDocs = DOCS.filter(d=>!['Received','Verified','Not applicable'].includes((s.docs[d]||{}).status));
+  if(missDocs.length) F.push(['warn',`${missDocs.length} document(s) still pending: ${missDocs.slice(0,4).join(', ')}${missDocs.length>4?'…':''}`]);
+  const t=s.q; const has=k=>(t[k]||'').trim() && !/^(no|none|no gaps|not applicable|n\/a)\.?$/i.test(t[k].trim());
+  if(s.checks.refused) F.push(['bad','Previous visa refusal — must be disclosed and explained in SOP & interview prep.']);
+  if(s.checks.overstay) F.push(['bad','Overstay / refused entry history — high visa risk, review carefully.']);
+  if(has('setbacks')) F.push(['warn','Academic setback reported — prepare explanation.']);
+  if(has('gaps')) F.push(['warn','Study/work gap reported — prepare gap explanation & evidence.']);
+  if(!(t.sponsor||'').trim()) F.push(['warn','Sponsor details missing.']);
+  if(!s.english.overall) F.push(['warn','No English test score recorded.']);
+  const empty = Q.flatMap(x=>x.f).filter(f=>!(t[f[0]]||'').trim()).length;
+  if(empty) F.push(['warn',`${empty} questionnaire answer(s) still empty.`]);
+  if(!F.length) F.push(['ok','No red flags found. Profile looks complete.']);
+  return F;
+}
+function buildProfile(s){
+  const q=s.q, L=[], a=(t,v)=>{ if((v||'').toString().trim()) L.push(`${t}:\n${v.trim()}\n`); };
+  L.push(`STUDENT PROFILE — ${q.fullName||s.name}`);
+  L.push(`Level: ${s.level} | Target: ${q.targetCourse||'—'} at ${q.targetUni||'—'}, ${q.targetCountry||'—'} (${q.intake||'intake TBD'})`);
+  L.push(`Contact: ${q.phone||s.phone||''} | ${q.email||s.email||''}\n`);
+  const edu=s.edu.filter(e=>e.level||e.inst); if(edu.length) L.push('Education:\n'+edu.map(e=>`• ${e.level||''} — ${e.subject||''}, ${e.inst||''} (${e.years||''}) — ${e.result||''}`).join('\n')+'\n');
+  if(s.english.overall) L.push(`English: ${s.english.test||'Test'} ${s.english.overall} (${s.english.bands||''})\n`);
+  a('Motivation for further study',q.whyStudy); a('Strong subjects',q.favCourses); a('Thesis / project',q.thesis);
+  a('Experience',q.jobs); a('Key achievement',q.achievement); a('Certifications & leadership',q.certs);
+  a('Why this subject',q.bdAvailable); a('Why this country',q.whyCountry); a('Why this university',q.uniKnown); a('Course fit',q.courseLink);
+  a('Career goals (target roles)',q.jobTitles); a('5–10 year plan',q.fiveYears);
+  a('Funding',[q.sponsor,q.fundSource].filter(Boolean).join('\n')); a('Ties to Bangladesh',[q.responsibilities,q.ownBD,q.returnReasons].filter(Boolean).join('\n'));
+  L.push('Counsellor flags:\n'+flags(s).map(f=>'• '+f[1]).join('\n'));
+  return L.join('\n');
+}
+function aiPrompt(s){
+  const data={student:s.q, level:s.level, education:s.edu.filter(e=>e.level||e.inst), english:s.english, travelHistory:s.checks, targetCompanies:s.companies.filter(c=>c.company), family:s.family.filter(f=>f.rel), counsellingNotes:s.counselling.notes};
+  return `You are an expert study-abroad counsellor at NextED (Bangladesh). Using the student questionnaire data below, write:
+1) A concise student profile (background, strengths, motivation, career plan, finance, home ties).
+2) A list of risk points for admission and visa, with how to address each.
+3) A professional summary (3–4 lines) and key skills list for the student's CV.
+Use only facts in the data. Do not invent details.
+
+DATA:
+${JSON.stringify(data,null,2)}`;
+}
+function stProfile(s){
+  return `<div class="card"><h3>4 · Student Profile</h3><p class="hint">Build the profile from questionnaire + documents. Edit freely after generating.</p>
+   <div class="row" style="margin-bottom:12px">
+    <button class="btn pri" onclick="genProfile()">⚡ Generate profile from answers</button>
+    <button class="btn" onclick="copyText(aiPrompt(cur()),'AI prompt copied — paste into Claude / ChatGPT')">📋 Copy AI prompt</button>
+   </div>
+   <h4 style="margin:6px 0">Red flags & checks</h4>${flags(s).map(f=>`<div class="flag ${f[0]}">${esc(f[1])}</div>`).join('')}
+   <div style="margin-top:14px">${field('Profile (editable)', ta('profile','Click “Generate profile” or paste the AI result here',18))}</div>
+  </div>`;
+}
+function genProfile(){ const s=cur(); if(s.profile && !confirm('Replace the current profile text?')) return; s.profile=buildProfile(s); save(); render(); toast('Profile generated'); }
+function copyText(t,msg){ (navigator.clipboard? navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(msg)).catch(()=>{ const x=document.createElement('textarea'); x.value=t; document.body.appendChild(x); x.select(); document.execCommand('copy'); x.remove(); toast(msg); }); }
+
+/* 5. CV — Europass layout (default) + the old classic layout */
+const cvLines = v => String(v||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const cvIsBullet = l => /^[•\-\*–·▪]\s*/.test(l);
+const cvUnBullet = l => l.replace(/^[•\-\*–·▪]\s*/,'');
+const cvLinks = t => esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+const EU_ICON = {
+  phone:'<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>',
+  mail:'<svg viewBox="0 0 24 24"><path d="M3 5h18c.6 0 1 .4 1 1v12c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1V6c0-.6.4-1 1-1zm9 7.3L4 7.2V8l8 5 8-5v-.8l-8 5.1z"/></svg>',
+  pin:'<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
+  web:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3zm.8 2h3a15.7 15.7 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.4-3.6C8.9 5.6 8.4 6.8 8.1 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h3a8 8 0 0 1-4.4 3.6zM16.3 14a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4z"/></svg>',
+  org:'<svg viewBox="0 0 24 24"><path d="M4 21V3h11v4h5v14h-7v-4h-2v4H4zm2-2h3v-4h6v4h3V9h-3v2h-2V5H6v14zm2-10h2v2H8V9zm0 4h2v2H8v-2zm4-4h2v2h-2V9z"/></svg>'
+};
+function cvBullets(lines){
+  let h='', ul=[];
+  const flush=()=>{ if(ul.length){ h+=`<ul>${ul.map(x=>`<li>${cvLinks(x)}</li>`).join('')}</ul>`; ul=[]; } };
+  for(const l of lines){ if(cvIsBullet(l)) ul.push(cvUnBullet(l)); else { flush(); h+=`<p${/^link\s*:/i.test(l)?' class="lnk"':''}>${cvLinks(l)}</p>`; } }
+  flush(); return h;
+}
+function cvPhone(p){
+  p=String(p||'').trim(); const d=p.replace(/[^\d+]/g,'');
+  let m=d.match(/^\+?880(\d{10})$/); if(m) return '(+880) '+m[1];
+  m=d.match(/^0(1\d{9})$/); if(m) return '(+880) '+m[1];
+  return p;
+}
+function cvDate(d){ const m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m? `${m[3]}/${m[2]}/${m[1]}` : (d||''); }
+/* "Job title — Organisation, City (Jan 2023 – Present)" + bullet lines → Europass job blocks */
+function cvExperience(txt){
+  const jobs=[]; let j=null;
+  for(const l of cvLines(txt)){
+    const looksHead = !cvIsBullet(l) && !/^link\s*:/i.test(l) && (!j || /\s[—–-]\s|\s+at\s+|\([^()]*\d{4}[^()]*\)\s*$/.test(l));
+    if(looksHead){ j={head:l, body:[]}; jobs.push(j); } else { if(!j){ j={head:'',body:[]}; jobs.push(j); } j.body.push(l); }
+  }
+  return jobs.map(j=>{
+    let h=j.head, dates='';
+    const m=h.match(/\(([^()]*\d{4}[^()]*)\)\s*$/) || h.match(/\[([^\]]*\d{4}[^\]]*)\]\s*$/);
+    if(m){ dates=m[1].trim(); h=h.slice(0,m.index).trim(); }
+    const sp=h.match(/^(.*?)\s+(?:[—–-]|at)\s+(.+)$/i);
+    const title=sp?sp[1]:h, org=sp?sp[2]:'';
+    return `<div class="eu-item">${org?`<div class="eu-org">${EU_ICON.org}<b><i>${esc(org)}</i></b></div>`:''}
+      ${title?`<h4>${esc(title)}</h4>`:''}${dates?`<div class="eu-date">[ ${esc(dates)} ]</div>`:''}${cvBullets(j.body)}</div>`;
+  }).join('');
+}
+const EDU_NAMES = {ssc:'Secondary School Certificate (SSC)', hsc:'Higher Secondary Certificate (HSC)', dakhil:'Dakhil (SSC equivalent)', alim:'Alim (HSC equivalent)',
+  bsc:'Bachelor of Science (B.Sc.)', msc:'Master of Science (M.Sc.)', bba:'Bachelor of Business Administration (BBA)', mba:'Master of Business Administration (MBA)',
+  ba:'Bachelor of Arts (B.A.)', ma:'Master of Arts (M.A.)', bss:'Bachelor of Social Science (B.S.S.)', mss:'Master of Social Science (M.S.S.)', llb:'Bachelor of Laws (LL.B.)', llm:'Master of Laws (LL.M.)'};
+function eduTitle(l){ const k=String(l||'').toLowerCase().replace(/[.\s()]/g,''); return EDU_NAMES[k] || l || ''; }
+function eduEqf(l){ const t=String(l||'').toLowerCase().replace(/\./g,'');
+  if(/phd|doctor/.test(t)) return 'EQF level 8';
+  if(/^m|master/.test(t) && !/^mbbs/.test(t)) return 'EQF level 7';
+  if(/^b|bachelor|mbbs|honours|hons/.test(t)) return 'EQF level 6';
+  return ''; }
+function cvEducation(edu){
+  const lastYear=e=>{ const y=String(e.years||'').match(/\d{4}/g); return y? +y[y.length-1] : -1; };
+  return edu.map((e,i)=>({e,i})).sort((a,b)=>(lastYear(b.e)-lastYear(a.e))||(b.i-a.i)).map(({e})=>{
+    const det=[e.subject&&`<b>Field(s) of study:</b> ${esc(e.subject)}`, e.result&&`<b>Final grade:</b> ${esc(e.result)}`, eduEqf(e.level)&&`<b>Level in EQF:</b> ${eduEqf(e.level)}`].filter(Boolean);
+    return `<div class="eu-item"><h4>${esc(eduTitle(e.level))}</h4>
+      <div class="eu-org"><b><i>${esc(e.inst)}</i></b>${e.years?` <span class="eu-date">[ ${esc(e.years)} ]</span>`:''}</div>
+      ${det.length?`<p class="eu-det">${det.join(' <span class="eu-sep">|</span> ')}</p>`:''}</div>`;
+  }).join('');
+}
+/* CEFR levels. IELTS band → CEFR: 8.5+ C2, 7–8 C1, 5.5–6.5 B2, 4–5 B1, 3–3.5 A2 */
+function cefrFromBand(b){ b=parseFloat(b); if(isNaN(b)) return ''; return b>=8.5?'C2':b>=7?'C1':b>=5.5?'B2':b>=4?'B1':b>=3?'A2':'A1'; }
+function ieltsCefr(s){
+  const e=s.english||{}; if(!/ielts/i.test(e.test||'')) return '';
+  const b=String(e.bands||'').split(/[\/,\s]+/).map(parseFloat).filter(x=>!isNaN(x));
+  if(b.length>=4){ const [l,r,w,sp]=b.map(cefrFromBand); return `English | ${l} | ${r} | ${w} | ${sp} | ${sp}`; }
+  const o=cefrFromBand(e.overall); return o? `English | ${o} | ${o} | ${o} | ${o} | ${o}` : '';
+}
+function cvLanguages(s){
+  const c=s.cv||{}, e=s.english||{};
+  let mother=(c.motherTongue||'').trim();
+  if(!mother){ const m=String(c.languages||'').match(/([A-Za-z]+)\s*\((?:native|mother)/i); if(m) mother=m[1]; }
+  const rows=cvLines(c.otherLangs||ieltsCefr(s));
+  const test=e.overall?`${esc(e.test||'English test')} — Overall ${esc(e.overall)}${e.bands?` (L/R/W/S: ${esc(e.bands)})`:''}`:'';
+  if(!mother && !rows.length){
+    if((c.languages||'').trim()) return `<p>${esc(c.languages)}</p>${test?`<p>${test}</p>`:''}`;
+    return test?`<p>${test}</p>`:'';
+  }
+  const lab=['LISTENING','READING','WRITING','SPOKEN PRODUCTION','SPOKEN INTERACTION'];
+  const other=rows.map(r=>{
+    const p=r.split('|').map(x=>x.trim()), name=p[0], lv=p.slice(1);
+    const pair=i=>lv[i]?`<b>${lab[i]}</b> ${esc(lv[i])}`:'';
+    const l1=[0,1,2].map(pair).filter(Boolean).join('&nbsp; '), l2=[3,4].map(pair).filter(Boolean).join('&nbsp; ');
+    const isEn=/^english/i.test(name);
+    return `<div class="eu-item" style="margin-bottom:6px"><h4>${esc(name)}</h4>${l1||l2?`<p class="eu-lv">${l1}${l1&&l2?'<br>':''}${l2}</p>`:''}${isEn&&test?`<p class="eu-det">${test}</p>`:''}</div>`;
+  }).join('');
+  const lvUsed=rows.some(r=>r.split('|').length>1);
+  return `${mother?`<p><b>Mother tongue(s):</b> ${esc(mother)}</p>`:''}
+    ${rows.length?`<p style="margin-top:8px"><b>Other language(s):</b></p>${other}`:(test?`<p>${test}</p>`:'')}
+    ${lvUsed?`<p class="eu-legend">Levels: A1 and A2: Basic user; B1 and B2: Independent user; C1 and C2: Proficient user</p>`:''}`;
+}
+/* "Group: a, b, c" per line (or "; ") → Europass skill groups */
+function cvSkills(txt){
+  return String(txt||'').split(/\n|;/).map(x=>cvUnBullet(x.trim())).filter(Boolean).map(g=>{
+    const m=g.match(/^([^:]{2,40}):\s*(.+)$/);
+    const items=(m?m[2]:g).split(/\s*,\s*|\s+\/\s+/).filter(Boolean).map(esc).join(' / ');
+    return (m?`<h4>${esc(m[1])}</h4>`:'')+`<p>${items}</p>`;
+  }).join('');
+}
+function cvThesis(t){ const L=cvLines(t); if(!L.length) return ''; return `<p><b>${cvLinks(L[0])}</b></p>${cvBullets(L.slice(1))}`; }
+function cvRefs(t){
+  return String(t||'').split(/\n\s*\n/).map(b=>cvLines(b)).filter(b=>b.length).map(b=>
+    `<div class="eu-item"><p><b>${cvLinks(b[0])}</b></p>${b.slice(1).map(l=>`<p>${cvLinks(l)}</p>`).join('')}</div>`).join('');
+}
+/* "Portfolio: url GitHub: url LinkedIn: url" (any order, any separator) → one labelled link each */
+function cvWebLinks(txt){
+  txt=String(txt||''); const re=/(?:([A-Za-z][A-Za-z ]{1,20}?)\s*:\s*)?((?:https?:\/\/|www\.)[^\s,;|]+)/g; const out=[]; let m;
+  while((m=re.exec(txt))){
+    const url=m[2].replace(/[.)]+$/,''), href=/^https?:/i.test(url)?url:'https://'+url;
+    let label=(m[1]||'').trim();
+    if(!label || /^(https?|link|links)$/i.test(label)) label=/linkedin\./i.test(url)?'LinkedIn':/github\./i.test(url)?'GitHub':/github\.io/i.test(url)?'Portfolio':'Website';
+    const show=url.replace(/^https?:\/\/(www\.)?/i,'').replace(/\/$/,'');
+    out.push(`<span class="eu-nw">${EU_ICON.web}<b>${esc(label)}:</b> <a href="${esc(href)}" target="_blank" rel="noopener">${esc(show)}</a></span>`);
+  }
+  return out.length? out.join('') : `<span>${EU_ICON.web}${esc(txt)}</span>`;
+}
+/* The Europass CV is laid out at real A4 width (794px) and shrunk to fit narrow boxes, so it looks exactly like the PDF */
+function fitCvs(){
+  document.querySelectorAll('.cv.eu').forEach(cv=>{
+    if(cv.closest('#printArea')) return;
+    const box=cv.parentElement; if(!box) return;
+    const w=box.clientWidth - 2; const z=w>0? Math.min(1, w/794) : 1;
+    const v=z.toFixed(3); if(cv.style.zoom!==v) cv.style.zoom=v;
+  });
+}
+let __fitQ=0; const __fit=()=>{ if(__fitQ) return; __fitQ=requestAnimationFrame(()=>{ __fitQ=0; fitCvs(); }); };
+new MutationObserver(__fit).observe(document.documentElement,{childList:true,subtree:true});
+window.addEventListener('resize',__fit);
+const EU_DECO = '<div class="eu-deco"><i class="t"></i><i class="b"></i><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>';
+function cvHTML(s){ return ((s.cv||{}).style==='classic') ? cvHTMLClassic(s) : cvHTMLEuropass(s); }
+function cvHTMLEuropass(s){
+  const q=s.q||{}, c=s.cv||{}, edu=(s.edu||[]).filter(e=>e.level||e.inst);
+  const sec=(t,body)=> (body||'').trim()? `<section><h2>${t}</h2>${body}</section>`:'';
+  const photo=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(c.photo||'')? `<img class="eu-photo" src="${c.photo}" alt="">`:'';
+  const inline=[!c.hidePassport&&q.passport&&`<span><b>Passport:</b> ${esc(q.passport)}</span>`, c.nationality&&`<span><b>Nationality:</b> ${esc(c.nationality)}</span>`,
+    q.dob&&`<span><b>Date of birth:</b> ${esc(cvDate(q.dob))}</span>`, c.gender&&`<span><b>Gender:</b> ${esc(c.gender)}</span>`,
+    (q.phone||s.phone)&&`<span>${EU_ICON.phone}<b>Phone number:</b> ${esc(cvPhone(q.phone||s.phone))}</span>`].filter(Boolean);
+  const email=q.email||s.email;
+  const thesisOk=(q.thesis||'').trim() && !/^not applicable/i.test(q.thesis.trim());
+  return `<div class="cv eu" id="cvPrint">${EU_DECO}
+   <div class="eu-head">${photo}<div class="eu-id">
+     <h1>${esc(q.fullName||s.name)}</h1>
+     ${inline.length?`<div class="eu-line">${inline.join('')}</div>`:''}
+     ${email?`<div class="eu-line"><span>${EU_ICON.mail}<b>Email address:</b> <a href="mailto:${esc(email)}">${esc(email)}</a></span></div>`:''}
+     ${(c.linkedin||'').trim()?`<div class="eu-line">${cvWebLinks(c.linkedin)}</div>`:''}
+     ${q.address?`<div class="eu-line"><span>${EU_ICON.pin}<b>Home:</b> ${esc(q.address)}</span></div>`:''}
+   </div></div>
+   ${sec('About me', (c.summary||'').trim()?`<p class="pre">${cvLinks(c.summary.trim())}</p>`:'')}
+   ${sec('Work experience', cvExperience(c.experience))}
+   ${sec('Education and training', cvEducation(edu))}
+   ${sec('Language skills', cvLanguages(s))}
+   ${sec('Skills', cvSkills(c.skills))}
+   ${sec('Thesis / Project', thesisOk?cvThesis(q.thesis):'')}
+   ${sec('Achievements', cvBullets(cvLines(c.achievement)))}
+   ${sec('Certifications, training and leadership', cvBullets(cvLines(c.certs)))}
+   ${sec('Recommendations', cvRefs(c.references))}
+  </div>`;
+}
+function cvHTMLClassic(s){
+  const q=s.q, c=s.cv, edu=s.edu.filter(e=>e.level||e.inst);
+  const block=(t,v)=> (v||'').trim()? `<h2>${t}</h2><p class="pre">${esc(v)}</p>`:'';
+  return `<div class="cv" id="cvPrint">
+   <h1>${esc(q.fullName||s.name)}</h1>
+   <div class="ct">${[q.address,q.phone||s.phone,q.email||s.email,c.linkedin].filter(Boolean).map(esc).join(' &nbsp;|&nbsp; ')}</div>
+   ${block('Profile',c.summary)}
+   ${edu.length?`<h2>Education</h2><table>${edu.map(e=>`<tr><td style="width:150px"><b>${esc(e.years)}</b></td><td><b>${esc(e.level)}${e.subject?' — '+esc(e.subject):''}</b><br>${esc(e.inst)}${e.result?' · '+esc(e.result):''}</td></tr>`).join('')}</table>`:''}
+   ${(q.thesis||'').trim() && !/^not applicable/i.test(q.thesis)?block('Thesis / Project',q.thesis):''}
+   ${block('Experience',c.experience)}
+   ${block('Key Achievement',c.achievement)}
+   ${block('Certifications, Training & Leadership',c.certs)}
+   ${s.english.overall?`<h2>English Proficiency</h2><p>${esc(s.english.test)} — Overall ${esc(s.english.overall)}${s.english.bands?' (L/R/W/S: '+esc(s.english.bands)+')':''}</p>`:''}
+   ${block('Skills',c.skills)}
+   ${block('Languages',c.languages)}
+  </div>`;
+}
+function stCV(s){
+  const c=s.cv||(s.cv={}), eu=c.style!=='classic', live=x=>x.replace(/<(textarea|input|select)/,'<$1 data-live="1"');
+  return `<div class="card"><h3>5 · CV</h3><p class="hint">Fill from the profile, check the preview, then print / save as PDF. Europass layout = the standard European CV format.</p>
+   <div class="row" style="margin-bottom:12px"><button class="btn" onclick="fillCV()">↺ Auto-fill from questionnaire</button><button class="btn pri" onclick="printCv(cur())">🖨 Print / Save PDF</button><button class="btn wa" onclick="sendCvWhatsApp()">📲 Send to student on WhatsApp</button>
+     <span style="flex:1"></span><label style="display:flex;gap:6px;align-items:center;font-size:13px">Layout ${sel('cv.style',['europass','classic'],'data-live="1" data-rerender="1" style="width:auto"')}</label></div>
+   <div class="aicv">
+     <div class="row" style="justify-content:space-between;margin-bottom:8px"><b>✨ Improve the CV with AI</b><small style="color:var(--muted)">Uses only the student's real data — nothing is invented. You check before it changes.</small></div>
+     <div class="composer" onclick="if(event.target===this)document.getElementById('aiCvPrompt').focus()">
+       <div id="aiCvFiles" class="cfiles">${aiCvChips(s.id)}</div>
+       <textarea id="aiCvPrompt" class="bigprompt" rows="3" placeholder="Write what you want, e.g. Make it more professional and fit on one page. Make the summary stronger for MSc Computer Science. Add bullet points to the experience."></textarea>
+       <div class="cbar">
+         <label class="cbtn" title="Upload PDF — old CV, transcript, certificates, experience letters. The AI reads them too.">📎<span>Upload PDF</span><input type="file" accept=".pdf,application/pdf" multiple hidden onchange="aiCvAddFiles(this)"></label>
+         <span style="flex:1"></span>
+         <small style="color:var(--muted)">Ctrl + Enter</small>
+         <button class="btn pri" id="aiCvGo" onclick="aiImproveCv()">✨ Update CV</button>
+       </div>
+     </div>
+     <div class="row" style="margin-top:8px;gap:6px">
+       ${['Make it professional','Stronger summary','Shorter — one page','Better bullet points','Fix grammar & spelling','Fill skills & languages'].map(t=>`<button class="btn sm" onclick="document.getElementById('aiCvPrompt').value=(document.getElementById('aiCvPrompt').value?document.getElementById('aiCvPrompt').value+'. ':'')+'${t}'">${t}</button>`).join('')}
+     </div>
+   </div>
+   <div class="grid2">
+    <div>
+     ${eu?`<div class="row" style="align-items:center;gap:12px;margin-bottom:10px">
+        ${/^data:image\//.test(c.photo||'')?`<img src="${c.photo}" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid var(--line)">`:'<div style="width:64px;height:64px;border-radius:50%;background:#eef0f6;display:grid;place-items:center;color:var(--muted);font-size:11px">No photo</div>'}
+        <label class="btn sm">📷 ${c.photo?'Change photo':'Add photo'}<input type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="cvPhoto(this)"></label>
+        ${c.photo?`<button class="btn ghost sm" onclick="delete cur().cv.photo;save();render()">Remove</button>`:''}</div>
+      <div class="grid2">${field('Nationality', live(inp('cv.nationality','Bangladeshi')))}${field('Gender', live(sel('cv.gender',['','Male','Female'])))}</div>
+      <label style="display:flex;gap:6px;align-items:center;font-size:13px;margin:-4px 0 12px"><input type="checkbox" data-k="cv.hidePassport" data-live="1" ${c.hidePassport?'checked':''}> Hide passport number on the CV</label>`:''}
+     ${field(eu?'About me':'Professional summary', live(ta('cv.summary','3–4 lines about the student',4)))}
+     ${field('Experience', live(ta('cv.experience','Job title — Organisation, City (Jan 2023 – Present)\n• responsibility\nLink: https://…',5)), eu?'One job per block: first line “Job title — Organisation (dates)”, then • bullet lines':'')}
+     ${field('Key achievement', live(ta('cv.achievement','',3)))}
+     ${field('Certifications / leadership', live(ta('cv.certs','',3)))}
+     ${field('Skills', live(ta('cv.skills',eu?'Programming: Python, C++\nDigital skills: Excel, PowerPoint\nCommunication: Teamwork, Presentation':'Python, Excel, Teamwork…',4)), eu?'One group per line — “Group: skill, skill”':'')}
+     ${eu?`${field('Mother tongue', live(inp('cv.motherTongue','Bengali')))}
+       ${field('Other languages (CEFR)', live(ta('cv.otherLangs','English | C1 | B2 | B2 | B2 | B2',2)), 'Language | Listening | Reading | Writing | Spoken production | Spoken interaction. Empty = made from the IELTS band scores. <a href="#" onclick="event.preventDefault();cvFillLangs()">Fill from IELTS</a>')}
+       ${field('Recommendations / referees', live(ta('cv.references','Name: Dr. … | Professor, Dept. of …\nShort line from the letter (optional)\nEmail: … | Phone number: …\n\n(blank line between referees)',4)))}`
+      :field('Languages', live(inp('cv.languages','Bangla (native), English (IELTS 6.5)')))}
+     ${field('Links (LinkedIn, GitHub, portfolio)', live(inp('cv.linkedin','LinkedIn: https://… GitHub: https://… Portfolio: https://…')))}
+    </div>
+    <div id="cvWrap" style="overflow:auto;max-height:900px">${cvHTML(s)}</div>
+   </div></div>`;
+}
+function cvFillLangs(){ const s=cur(), v=ieltsCefr(s); if(!v) return toast('No IELTS score in the questionnaire yet'); s.cv.otherLangs=v; save(); render(); }
+function cvPhoto(input){
+  const f=input.files[0]; input.value=''; if(!f) return;
+  if(!/^image\/(jpeg|png|webp)$/.test(f.type)) return toast('Choose a JPG or PNG photo');
+  const url=URL.createObjectURL(f), img=new Image();
+  img.onload=()=>{
+    const S=320, cv=document.createElement('canvas'); cv.width=cv.height=S; const g=cv.getContext('2d');
+    const m=Math.min(img.width,img.height), sx=(img.width-m)/2, sy=(img.height-m)*0.25;   // portrait: keep the face (upper part)
+    g.fillStyle='#fff'; g.fillRect(0,0,S,S); g.drawImage(img,sx,sy,m,m,0,0,S,S);
+    const s=cur(); s.cv=s.cv||{}; s.cv.photo=cv.toDataURL('image/jpeg',0.85); URL.revokeObjectURL(url); save(); render(); toast('Photo added');
+  };
+  img.onerror=()=>{ URL.revokeObjectURL(url); toast('Could not read that image'); };
+  img.src=url;
+}
+function liveUpdate(){ const w=document.getElementById('cvWrap'); if(w) w.innerHTML=cvHTML(cur()); }
+function fillCV(){
+  const s=cur(), q=s.q, c=s.cv;
+  if((c.summary||c.experience) && !confirm('Overwrite CV fields with questionnaire answers?')) return;
+  const strong=(q.favCourses||'').split(/\n|\./)[0];
+  c.summary = `${s.level} applicant${q.targetCourse?' aspiring to study '+q.targetCourse:''}${q.targetCountry?' in '+q.targetCountry:''}. ${strong?('Strong in '+strong.trim().replace(/^I\s+/i,'')+'. '):''}${(q.jobTitles||'').trim()?'Career goal: '+q.jobTitles.split('\n')[0].trim()+'.':''}`.trim();
+  c.experience = q.jobs||''; c.achievement=q.achievement||''; c.certs=q.certs||'';
+  if(!c.languages) c.languages = 'Bangla (Native)' + (s.english.overall?`, English (${s.english.test||'Test'} ${s.english.overall})`:', English');
+  if(!c.nationality) c.nationality='Bangladeshi';
+  if(!c.motherTongue) c.motherTongue='Bengali';
+  if(!c.otherLangs) c.otherLangs=ieltsCefr(s);
+  save(); render(); toast('CV filled — review and edit');
+}
+/* 6. Review */
+function stReview(s){
+  const r=s.review||{}, st=r.status||'Not sent';
+  const sent = st!=='Not sent' && r.sent, appr = st==='Approved by student', chg = st==='Changes requested';
+  const ans = r.answeredAt ? `<div class="flag ${chg?'bad':'ok'}" style="margin-bottom:12px"><b>Student answered ${esc(fmtDT(r.answeredAt))}:</b> ${esc(st)}${r.comments?' — “'+esc(r.comments)+'”':''}</div>`:'';
+  return `<div class="card"><h3>6 · Student check</h3>
+   <p class="hint">Click <b>Send on WhatsApp</b>: WhatsApp opens with the message ready — press Send there. The student logs in, checks the CV and approves it or asks for changes. Their answer and the date come here by themselves.</p>
+   <div class="row" style="margin-bottom:14px"><button class="btn wa" onclick="sendCvWhatsApp()">📲 ${sent?'Send again on WhatsApp':'Send CV on WhatsApp'}</button>
+     <button class="btn" onclick="copyText(cvText(cur()),'CV text copied')">📋 Copy CV as text</button><button class="btn" onclick="go('student',null,'cv')">✎ Edit CV</button>
+     <button class="btn ghost sm" onclick="refreshCurrent(true)" title="Check for the student's answer now">↻ Check answer</button></div>
+   <div class="tl">
+     <div class="${sent?'on':''}"><b>1 · Sent</b>${sent?'✓ '+esc(r.sent):'Not sent yet'}</div>
+     <div class="${appr?'on':chg?'bad':''}"><b>2 · Student answer</b>${appr?'✓ Approved':chg?'✗ Changes requested':sent?'⏳ Waiting for student…':'—'}</div>
+     <div class="${appr?'on':''}"><b>3 · Approved on</b>${appr&&r.approved?'✓ '+esc(r.approved):'—'}</div>
+   </div>${ans}
+   <div class="grid3">${field('Status', sel('review.status',['Not sent','Sent to student','Changes requested','Approved by student'],'data-rerender="1"'))}${field('Date sent', inp('review.sent','','date'))}${field('Date approved', inp('review.approved','','date'))}</div>
+   ${field('Student feedback / changes requested', ta('review.comments','The student\'s feedback appears here automatically when they ask for changes…',4))}
+   ${appr?'<span class="pill ok">✓ Approved — ready to shortlist universities</span>':chg?'<span class="pill warn">Update the CV, then send again on WhatsApp</span>':''}
+  </div>`;
+}
+/* WhatsApp: open chat with a ready message; mark the CV as sent */
+function waNumber(p){
+  let d=String(p||'').replace(/\D/g,'');
+  if(/^01\d{9}$/.test(d)) d='88'+d;            // Bangladeshi mobile 01XXXXXXXXX -> 8801XXXXXXXXX
+  else if(/^1\d{9}$/.test(d)) d='880'+d;
+  else if(/^00/.test(d)) d=d.slice(2);
+  return d.length>=10 ? d : '';
+}
+function sendCvWhatsApp(){
+  const s=cur(); if(!s) return;
+  const c=s.cv||{};
+  if(!(c.summary||c.experience||c.skills) && !confirm('The CV looks empty. Send anyway?')) return;
+  const phone=waNumber(s.q.phone||s.phone);
+  const msg=`Assalamu Alaikum ${(s.q.fullName||s.name).split(' ')[0]},\n\nYour CV is ready for you to check. Please log in and open "Check your CV":\n${location.origin}\nUsername: ${s.username}\n\nIf everything is correct, click "Approve CV". If something must change, write it in the comment box and click "Request changes".\n\n— NextED Advisors`;
+  const url=(phone?`https://wa.me/${phone}`:'https://wa.me/')+'?text='+encodeURIComponent(msg);
+  window.open(url,'_blank');                   // open first (before any await) so the browser does not block it
+  s.review=s.review||{}; s.review.status='Sent to student'; s.review.sent=today(); s.review.approved=''; s.review.answeredAt=''; s.review.comments='';
+  save(); render();
+  toast(phone?'WhatsApp opened — press Send there':'No phone number saved — choose the student in WhatsApp');
+}
+/* bring in the student's answer without reloading the page */
+let reviewPoll=null;
+async function refreshCurrent(manual){
+  const s=cur(); if(!s || ME.role!=='admin') return;
+  if(dirty.has(s.id) || saving){ if(manual) toast('Saving first…'); return; }
+  try{
+    const fresh=await api('GET','students/'+encodeURIComponent(s.id));
+    if(fresh.v===s.v){ if(manual) toast('No new answer yet'); return; }
+    const before=(s.review||{}).status, i=db.students.findIndex(x=>x.id===s.id); db.students[i]=fresh;
+    const after=(fresh.review||{}).status;
+    if(before!==after && after==='Approved by student') toast('✓ '+fresh.name+' approved the CV');
+    else if(before!==after && after==='Changes requested') toast(fresh.name+' asked for changes');
+    const a=document.activeElement; if(!(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) render();
+  }catch(e){ if(manual) toast(e.message); }
+}
+function watchReview(){
+  clearInterval(reviewPoll); reviewPoll=null;
+  if(ME && ME.role==='admin' && view.page==='student' && view.step==='review') reviewPoll=setInterval(()=>refreshCurrent(false),15000);
+}
+function cvText(s){ const d=document.createElement('div'); d.innerHTML=cvHTML(s); d.querySelectorAll('h2').forEach(h=>h.textContent='\n'+h.textContent.toUpperCase()+'\n'); d.querySelectorAll('tr').forEach(r=>r.append('\n')); return d.innerText.replace(/\n{3,}/g,'\n\n').trim(); }
+
+/* 7. Shortlist */
+function stShortlist(s){
+  const L=[...s.shortlist].map((u,j)=>({...u,_j:j})).sort((a,b)=>(a.deadline||'9')>(b.deadline||'9')?1:-1);
+  return `<div class="card"><h3>7 · University shortlist</h3><p class="hint">Search universities for ${esc(s.q.targetCountry||'the chosen country')}. Record deadline, fees and requirements. Sorted by deadline.</p>
+   ${L.length?`<div style="overflow:auto"><table><tr><th>Country</th><th>University</th><th>Course</th><th>Intake</th><th>Deadline</th><th>Tuition / yr</th><th>App fee</th><th>Requirements</th><th>Link</th><th></th></tr>
+   ${L.map(u=>{const j=u._j, d=daysLeft(u.deadline);return `<tr>
+     <td>${inp(`shortlist.${j}.country`)}</td><td>${inp(`shortlist.${j}.uni`)}</td><td>${inp(`shortlist.${j}.course`)}</td><td>${inp(`shortlist.${j}.intake`,'Sep 27')}</td>
+     <td>${inp(`shortlist.${j}.deadline`,'','date','data-rerender="1"')}${d!==null?`<div><span class="pill ${d<0?'grey':d<=7?'bad':d<=30?'warn':'ok'}">${d<0?'Passed':d+' days left'}</span></div>`:''}</td>
+     <td>${inp(`shortlist.${j}.fee`,'£18,000')}</td><td>${inp(`shortlist.${j}.appFee`,'Free')}</td><td>${inp(`shortlist.${j}.req`,'IELTS 6.5, CGPA 3.0')}</td>
+     <td>${inp(`shortlist.${j}.link`,'https://')}${u.link?`<a href="${esc(u.link)}" target="_blank" rel="noopener" style="font-size:12px">open ↗</a>`:''}</td>
+     <td><button class="btn ghost sm" title="Remove" onclick="if(confirm('Remove this university?')){cur().shortlist.splice(${j},1);save();render()}">✕</button></td></tr>
+     <tr class="slact"><td colspan="10"><div class="row" style="justify-content:space-between;flex-wrap:nowrap">
+       <div style="font-size:13px"><b>${esc(u.uni||'')}</b>${u.course?' · '+esc(u.course):''}${u.notes&&/^AI check/.test(u.notes)?`<br><small style="color:var(--muted)">${esc(u.notes.split('. Source:')[0])}</small>`:''}</div>
+       ${u.apply?`<div class="row" style="flex-wrap:nowrap"><span class="pill ok">✓ Done — in Applications</span><button class="btn sm" onclick="go('student',null,'applications')">Open Applications →</button><button class="btn ghost sm" onclick="slDone(${j},false)">Undo</button></div>`
+                :`<button class="btn pri sm" onclick="slDone(${j},true)">✓ Done — move to Applications</button>`}
+     </div></td></tr>`}).join('')}</table></div>`:'<div class="empty" style="padding:24px">No universities yet.</div>'}
+   <div class="row" style="margin-top:10px"><button class="btn pri sm" onclick="aiShortlistOpen()">✨ Generate shortlist with AI</button>
+   <button class="btn sm" onclick="cur().shortlist.push({country:cur().q.targetCountry||'',course:cur().q.targetCourse||'',status:'Not started'});save();render()">+ Add university by hand</button></div>
+  </div>`;
+}
+/* 8. Applications */
+function stApps(s){
+  const A=s.shortlist.map((u,j)=>({...u,_j:j})).filter(u=>u.apply);
+  const cls=st=>/Unconditional/.test(st)?'ok':/Conditional/.test(st)?'ok':st==='Submitted'?'':st==='Rejected'||st==='Withdrawn'?'bad':st==='In progress'?'warn':'grey';
+  return `<div class="card"><h3>8 · Applications</h3><p class="hint">Universities marked <b>Done</b> in the shortlist. Click <b>Apply ↗</b> to open the university's application website, apply there, then record the details here.</p>
+   ${A.length? A.map(u=>{const j=u._j,d=daysLeft(u.deadline);return `<div class="card" style="background:#fbfbfe">
+     <div class="row" style="justify-content:space-between;margin-bottom:10px"><div><b style="font-size:15px">${esc(u.uni||'University')}</b> <span style="color:var(--muted)">· ${esc(u.course||'')} · ${esc(u.country||'')}</span></div>
+     <div class="row"><span class="pill ${cls(u.status||'Not started')}">${esc(u.status||'Not started')}</span>${d!==null?`<span class="pill ${d<0?'grey':d<=7?'bad':'warn'}">Deadline ${esc(u.deadline)}</span>`:''}
+       <button class="btn pri" onclick="appApply(${j})" title="${esc(u.portal||u.link||'Add the website link first')}">Apply ↗</button>
+       <button class="btn ghost sm" title="Move back to the shortlist" onclick="slDone(${j},false)">↩</button></div></div>
+     <div class="grid3">${field('Status', sel(`shortlist.${j}.status`,APP_STATUS,'data-rerender="1"'))}${field('Applicant portal URL', inp(`shortlist.${j}.portal`,'https://'))}${field('Application ID / portal username', inp(`shortlist.${j}.appId`))}</div>
+     <div class="grid3">${field('Date submitted', inp(`shortlist.${j}.submitted`,'','date'))}${field('Application fee paid?', sel(`shortlist.${j}.feePaid`,['No','Yes','Waived']))}${field('Decision date', inp(`shortlist.${j}.decision`,'','date'))}</div>
+     ${field('Notes (documents uploaded, conditions on offer, follow-ups)', ta(`shortlist.${j}.notes`,'',2))}
+   </div>`}).join('') : `<div class="empty" style="padding:24px">No applications yet. Click <b>✓ Done</b> on universities in the shortlist.</div>`}
+  </div>`;
+}
+
+/* shortlist -> applications */
+function slDone(j, on){
+  const s=cur(), u=s.shortlist[j]; if(!u) return;
+  u.apply=!!on; if(on && !u.status) u.status='Not started';
+  save(); render(); toast(on?`${u.uni||'University'} moved to Applications ✓`:`${u.uni||'University'} moved back to the shortlist`);
+}
+function appApply(j){
+  const s=cur(), u=s.shortlist[j]; if(!u) return;
+  let url=String(u.portal||u.link||'').trim();
+  if(!url){ toast('Add the university website (or the applicant portal URL) first'); const el=document.querySelector(`[data-k="shortlist.${j}.portal"]`); if(el) el.focus(); return; }
+  if(!/^https?:\/\//i.test(url)) url='https://'+url;
+  window.open(url,'_blank','noopener');
+  if(!u.status || u.status==='Not started'){ u.status='In progress'; save(); render(); }
+}
+
+/* ---------- Questionnaire from PDF ---------- */
+const PDF_ASKED = new Set(JSON.parse(sessionStorage.getItem('nexted_pdf_asked')||'[]'));
+function formIsEmpty(s){ return !Q.flatMap(x=>x.f).some(f=>(s.q[f[0]]||'').trim()) && !(s.edu||[]).some(e=>e.inst||e.level); }
+function maybeAskPdf(){
+  const s=cur(); if(!s || document.querySelector('.modal')) return;
+  if(ME.role==='student' && s.qStatus==='submitted') return;
+  if(PDF_ASKED.has(s.id) || !formIsEmpty(s)) return;
+  PDF_ASKED.add(s.id); sessionStorage.setItem('nexted_pdf_asked', JSON.stringify([...PDF_ASKED]));
+  const m=modal(`<h3>📄 Student Profile Questionnaire</h3>
+    <p class="hint" style="font-size:14px;color:var(--ink)">${ME.role==='student'?'Do you already have':'Does the student already have'} the questionnaire filled in as a <b>PDF</b>?</p>
+    <p class="hint">Upload it and <b>all answers fill in automatically</b>. You can check and correct anything after. Or skip and fill the form here by hand.</p>
+    <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn" data-close>Skip — fill the form by hand</button>
+    <label class="btn pri">📄 Upload PDF<input type="file" accept=".pdf,application/pdf" hidden id="askPdf"></label></div>
+    <p class="hint" style="margin:12px 0 0;font-size:12px">Use the NextED questionnaire saved as PDF (typed, not a scan or photo). Max 15 MB.</p>`);
+  m.querySelector('#askPdf').onchange=e=>{ const f=e.target.files[0]; m.remove(); if(f) importPdf(f,true); };
+}
+async function importPdf(file, fresh){
+  const s=cur(); if(!s || !file) return;
+  if(!/\.pdf$/i.test(file.name) && file.type!=='application/pdf') return toast('Please choose a PDF file');
+  if(file.size>15*1048576) return toast('File is too big (max 15 MB)');
+  if(!fresh && !formIsEmpty(s) && !confirm('Answers from the PDF will replace the answers already in the form. Continue?')) return;
+  const wait=modal(`<h3>Reading the PDF…</h3><p class="hint">Filling in the answers. This takes a few seconds.</p>`);
+  try{
+    const r=await fetch('/api/questionnaire-pdf',{method:'POST',body:file,headers:{'Content-Type':'application/octet-stream','Authorization':'Bearer '+(localStorage.getItem(TKEY)||''),'X-File-Name':encodeURIComponent(file.name),'X-Student':s.id}});
+    const d=await r.json().catch(()=>null);
+    if(!r.ok) throw new Error((d&&d.error)||('Could not read the PDF ('+r.status+')'));
+    for(const [k,v] of Object.entries(d.q||{})) if(String(v).trim()) s.q[k]=v;
+    if(d.edu&&d.edu.length) s.edu=d.edu;
+    if(d.companies&&d.companies.length) s.companies=d.companies;
+    if(d.family&&d.family.length) s.family=d.family;
+    if(d.checks&&Object.keys(d.checks).length) s.checks=Object.assign({}, s.checks, d.checks);
+    s.english=s.english||{}; for(const [k,v] of Object.entries(d.english||{})) if(v) s.english[k]=v;
+    if(FILES[s.id]) delete FILES[s.id];        // new PDF is stored with the documents
+    wait.remove(); save(); render(); window.scrollTo(0,0);
+    modal(`<h3>✓ Answers filled from the PDF</h3><p class="hint" style="font-size:14px;color:var(--ink)"><b>${d.filled} of ${d.total}</b> answers were found and filled in.</p>
+      <p class="hint">Please read every answer and correct anything that is wrong or missing. ${ME.role==='student'?'Your answers are saved as a draft — click <b>Submit</b> at the bottom when everything is right.':'Changes save automatically.'}</p>
+      <div class="row" style="justify-content:flex-end"><button class="btn pri" data-close>OK, check the form</button></div>`);
+  }catch(e){
+    wait.remove();
+    modal(`<h3>Could not fill from this PDF</h3><p class="hint" style="font-size:14px;color:var(--ink)">${esc(e.message)}</p><p class="hint">You can fill the form by hand instead.</p><div class="row" style="justify-content:flex-end"><button class="btn pri" data-close>OK</button></div>`);
+  }
+}
+
+/* big prompt boxes grow with the text */
+document.addEventListener('input', e=>{ const t=e.target; if(t.classList && t.classList.contains('bigprompt')){ t.style.height='auto'; t.style.height=Math.min(t.scrollHeight+2, window.innerHeight*0.6)+'px'; } });
+document.addEventListener('keydown', e=>{ if(e.target.id==='aiCvPrompt' && (e.ctrlKey||e.metaKey) && e.key==='Enter'){ e.preventDefault(); aiImproveCv(); } });
+
+/* ---------- Print the CV (clean A4, no browser header/footer) ---------- */
+function printCv(s){
+  if(!s) return;
+  let pa=document.getElementById('printArea');
+  if(!pa){ pa=document.createElement('div'); pa.id='printArea'; document.body.appendChild(pa); }
+  pa.innerHTML=`<table class="pt"><thead><tr><td><div class="ps"></div></td></tr></thead><tfoot><tr><td><div class="ps"></div></td></tr></tfoot>
+    <tbody><tr><td>${cvHTML(s).replace('id="cvPrint"','')}</td></tr></tbody></table>${((s.cv||{}).style==='classic')?'':EU_DECO.replace('eu-deco','eu-fx')}`;
+  const oldTitle=document.title;
+  document.title=(((s.q&&s.q.fullName)||s.name||'Student')+' - CV').replace(/[\\/:*?"<>|]/g,' ');   // = file name when saving as PDF
+  document.body.classList.add('printing');
+  const done=()=>{ document.body.classList.remove('printing'); document.title=oldTitle; pa.innerHTML=''; window.removeEventListener('afterprint',done); };
+  window.addEventListener('afterprint',done);
+  setTimeout(()=>{ window.print(); setTimeout(()=>{ if(document.body.classList.contains('printing')) done(); },1000); },60);
+}
+
+/* ---------- AI CV rewrite ---------- */
+const AICV_FILES = {};                           // student id -> PDFs picked for the next "Update CV"
+function aiCvChips(sid){
+  const L=AICV_FILES[sid]||[];
+  return L.length? L.map((f,i)=>`<span class="fchip">📄 ${esc(f.name)} <small>${fmtSize(f.size)}</small><button title="Remove" onclick="AICV_FILES['${sid}'].splice(${i},1);document.getElementById('aiCvFiles').innerHTML=aiCvChips('${sid}')">✕</button></span>`).join('')
+    : '';
+}
+function aiCvAddFiles(input){
+  const s=cur(); if(!s) return; const L=(AICV_FILES[s.id]=AICV_FILES[s.id]||[]);
+  for(const f of input.files){
+    if(!/\.pdf$/i.test(f.name) && f.type!=='application/pdf'){ toast(f.name+': only PDF'); continue; }
+    if(f.size>10*1048576){ toast(f.name+' is too big (max 10 MB)'); continue; }
+    if(L.length>=5){ toast('Up to 5 PDFs'); break; }
+    L.push(f);
+  }
+  input.value=''; const el=document.getElementById('aiCvFiles'); if(el) el.innerHTML=aiCvChips(s.id);
+}
+async function aiImproveCv(){
+  const s=cur(); if(!s) return;
+  const prompt=(document.getElementById('aiCvPrompt')||{}).value||'';
+  let st={groq:true}; try{ st=await api('GET','ai-status'); }catch(e){}
+  if(!st.groq) return modal(`<h3>AI is not set up yet</h3><p class="hint">Open <b>settings.env</b> in VS Code, fill in <b>GROQ_API_KEY</b> (console.groq.com/keys), save, then restart: Ctrl+C → npm run dev.</p><div class="row" style="justify-content:flex-end"><button class="btn pri" data-close>OK</button></div>`);
+  const b=document.getElementById('aiCvGo'); if(b){ b.disabled=true; b.innerHTML='<span class="spin"></span> Writing…'; }
+  try{
+    await flushSaves();
+    const files=AICV_FILES[s.id]||[], pdfs=[];
+    for(const f of files) pdfs.push({name:f.name, data:await fileToBase64(f)});
+    const r=await api('POST','students/'+encodeURIComponent(s.id)+'/ai-cv',{prompt, pdfs});
+    if(files.length){ AICV_FILES[s.id]=[]; if(FILES[s.id]) delete FILES[s.id]; }
+    const old=s.cv||{}, labels={summary:'About me / summary',experience:'Experience',achievement:'Key achievement',certs:'Certifications',skills:'Skills',languages:'Languages',linkedin:'LinkedIn'};
+    const changed=Object.keys(labels).filter(k=>(old[k]||'').trim()!==(r.cv[k]||'').trim()).map(k=>labels[k]);
+    const preview={...s, cv:{...old, ...r.cv}};
+    const m=modal(`<h3>✨ New version of the CV</h3>
+      <p class="chg">${changed.length?'Changed: <b>'+changed.join(', ')+'</b>':'No changes.'}${r.notes?' · '+esc(r.notes):''}</p>
+      <div style="max-height:62vh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px;background:#f4f5f9">${cvHTML(preview).replace('id="cvPrint"','')}</div>
+      <p class="hint" style="margin-top:10px">Check names, dates and numbers. Nothing changes until you click <b>Apply</b> — you can still edit any box afterwards.</p>
+      <div class="row" style="justify-content:flex-end"><button class="btn" data-close>Cancel</button><button class="btn pri" id="aiCvApply">Apply to CV</button></div>`, true);
+    m.querySelector('#aiCvApply').onclick=()=>{
+      const prev=JSON.parse(JSON.stringify(s.cv||{}));
+      s.cv={...(s.cv||{}), ...r.cv}; save(); m.remove(); render();
+      window.__cvUndo=()=>{ s.cv=prev; save(); render(); toast('Previous CV restored'); };
+      toast('CV updated ✓');
+      setTimeout(()=>{ const w=document.querySelector('.aicv .row'); if(w && !document.getElementById('cvUndo')) w.insertAdjacentHTML('beforeend','<button class="btn ghost sm" id="cvUndo" onclick="__cvUndo();this.remove()">↶ Undo AI change</button>'); },50);
+    };
+  }catch(e){ modal(`<h3>Could not update the CV</h3><div class="flag bad">${esc(e.message)}</div><div class="row" style="justify-content:flex-end"><button class="btn pri" data-close>OK</button></div>`); }
+  finally{ const b2=document.getElementById('aiCvGo'); if(b2){ b2.disabled=false; b2.textContent='✨ Update CV'; } }
+}
+
+/* ---------- AI university shortlist ---------- */
+async function aiShortlistOpen(){
+  const s=cur(); if(!s) return; const q=s.q||{}, c=s.counselling||{};
+  let st={configured:true}; try{ st=await api('GET','ai-status'); }catch(e){}
+  const lv=["Bachelor's","Master's",'Foundation','MBA','PhD'];
+  const m=modal(`<h3>✨ Generate university shortlist</h3>
+    <p class="hint">AI picks universities that fit this student, searches each university's official website for the <b>deadline, tuition fee and requirements</b>, and checks if the student is eligible. Takes about 1–2 minutes.</p>
+    ${st.configured?'':`<div class="flag warn"><b>AI is not set up yet.</b> Open <b>settings.env</b> in VS Code, fill in <b>GROQ_API_KEY</b> (console.groq.com/keys) and <b>TAVILY_API_KEY</b> (app.tavily.com), save, then restart: Ctrl+C → npm run dev.</div>`}
+    <div class="grid3">
+      <label class="f"><span>Country</span><input id="aiCountry" value="${esc(q.targetCountry||c.countries||'')}" placeholder="e.g. United Kingdom"></label>
+      <label class="f"><span>Level</span><select id="aiLevel">${lv.map(o=>`<option ${o===s.level?'selected':''}>${o}</option>`).join('')}</select></label>
+      <label class="f"><span>Course / subject</span><input id="aiCourse" value="${esc(q.targetCourse||c.subject||'')}" placeholder="e.g. MSc Computer Science"></label>
+      <label class="f"><span>Intake</span><input id="aiIntake" value="${esc(q.intake||c.intake||'')}" placeholder="e.g. September 2027"></label>
+      <label class="f"><span>Tuition budget (per year)</span><input id="aiBudget" value="${esc(c.budget||'')}" placeholder="e.g. under £20,000"></label>
+      <label class="f"><span>How many universities</span><input id="aiCount" type="number" min="3" max="15" value="8"></label>
+    </div>
+    <label class="f"><span>Your instructions (optional) — write as much as you like, like in ChatGPT</span><textarea id="aiPrompt" class="bigprompt" rows="8" placeholder="e.g. Act as a UK admissions counsellor. The student is Bangladeshi, Master's, September 2027 intake, IELTS 6.5 overall.&#10;Prefer lower-ranked universities with lower tuition. Avoid London. Include at least 2 with a scholarship for international students."></textarea>
+    <div class="prompthint">Ctrl + Enter to generate</div></label>
+    <div class="row" style="gap:16px;margin-bottom:10px">
+      <label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" id="aiUseApp" checked> Use the CV &amp; questionnaire saved in this app</label>
+      <label class="btn sm">📄 Upload CV (PDF, optional)<input type="file" id="aiCv" accept=".pdf,application/pdf" hidden></label><small id="aiCvName" style="color:var(--muted)"></small>
+    </div>
+    <div class="err" id="aiErr"></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn" data-close>Cancel</button><button class="btn pri" id="aiGo" ${st.configured?'':'disabled'}>✨ Generate shortlist</button></div>`, true);
+  const pr=m.querySelector('#aiPrompt'); pr.focus();
+  pr.addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey) && e.key==='Enter'){ e.preventDefault(); m.querySelector('#aiGo').click(); } });
+  m.querySelector('#aiCv').onchange=e=>{ const f=e.target.files[0]; m.querySelector('#aiCvName').textContent=f?f.name:''; };
+  m.querySelector('#aiGo').onclick=()=>aiStart(m);
+}
+function fileToBase64(f){ return new Promise((ok,no)=>{ const r=new FileReader(); r.onload=()=>ok(String(r.result).split(',')[1]||''); r.onerror=()=>no(new Error('Could not read the file')); r.readAsDataURL(f); }); }
+async function aiStart(m){
+  const s=cur(), v=id=>m.querySelector(id).value.trim();
+  const body={country:v('#aiCountry'), level:v('#aiLevel'), course:v('#aiCourse'), intake:v('#aiIntake'), budget:v('#aiBudget'), count:+v('#aiCount')||8, prompt:v('#aiPrompt'), useApp:m.querySelector('#aiUseApp').checked};
+  if(!body.country||!body.course){ m.querySelector('#aiErr').textContent='Please fill in the country and the course.'; return; }
+  // instructions that name another country / level than the boxes -> offer to fix the boxes (the search uses the boxes)
+  const C={'United Kingdom':/\b(uk|united kingdom|england|scotland|wales|britain)\b/i,'Italy':/\bital(y|ian)\b/i,'Germany':/\bgerman(y)?\b/i,'Canada':/\bcanad(a|ian)\b/i,'Australia':/\baustralia(n)?\b/i,'USA':/\b(usa|united states|america)\b/i,'Ireland':/\bireland|irish\b/i,'France':/\bfrance|french\b/i,'Netherlands':/\bnetherlands|dutch\b/i,'Hungary':/\bhungar(y|ian)\b/i,'Finland':/\bfinland|finnish\b/i,'Sweden':/\bswed(en|ish)\b/i,'Poland':/\bpol(and|ish)\b/i,'Spain':/\bspain|spanish\b/i,'Malaysia':/\bmalaysia(n)?\b/i,'New Zealand':/\bnew zealand\b/i,'South Korea':/\bkorea(n)?\b/i,'Japan':/\bjapan(ese)?\b/i};
+  const named=Object.keys(C).filter(k=>C[k].test(body.prompt)), boxC=Object.keys(C).find(k=>C[k].test(body.country)) || body.country;
+  if(named.length===1 && named[0]!==boxC && confirm(`Your instructions talk about ${named[0]}, but the Country box says "${body.country}".\n\nThe search uses the Country box. Change it to ${named[0]}?`)){ body.country=named[0]; m.querySelector('#aiCountry').value=named[0]; }
+  const wantLv=/\b(master'?s?|msc|ma|mba|postgraduate|pg)\b/i.test(body.prompt)?"Master's":/\b(bachelor'?s?|bsc|undergraduate|ug)\b/i.test(body.prompt)?"Bachelor's":/\bphd|doctoral\b/i.test(body.prompt)?'PhD':'';
+  if(wantLv && wantLv!==body.level && !(wantLv==="Master's"&&body.level==='MBA') && confirm(`Your instructions say ${wantLv}, but the Level box says ${body.level}. Change it to ${wantLv}?`)){ body.level=wantLv; m.querySelector('#aiLevel').value=wantLv; }
+  const f=m.querySelector('#aiCv').files[0];
+  try{
+    if(f){ if(f.size>10*1048576) throw new Error('CV PDF is too big (max 10 MB)'); body.cvPdf=await fileToBase64(f); body.cvName=f.name; }
+    await flushSaves();
+    const r=await api('POST','students/'+encodeURIComponent(s.id)+'/ai-shortlist',body);
+    aiProgress(m, r.jobId, s.id);
+  }catch(e){ m.querySelector('#aiErr').textContent=e.message; }
+}
+function aiProgress(m, jobId, sid){
+  m.dataset.busy='1';
+  const card=m.querySelector('.card');
+  card.innerHTML=`<h3><span class="spin"></span> Searching universities…</h3><p class="hint">Reading official university websites. Please keep this window open (about 1–2 minutes).</p><div class="ailog" id="aiLog"><div>Starting…</div></div>
+    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="aiCancel">✕ Cancel search</button></div>`;
+  let stopped=false;
+  card.querySelector('#aiCancel').onclick=async e=>{
+    stopped=true; e.target.disabled=true; e.target.textContent='Cancelling…';
+    try{ await api('POST','ai-jobs/'+jobId+'/cancel',{}); }catch(x){}
+    delete m.dataset.busy; m.remove(); toast('Search cancelled — no shortlist was made');
+  };
+  const tick=async()=>{
+    if(stopped || !document.body.contains(m)) return;
+    let j; try{ j=await api('GET','ai-jobs/'+jobId); }catch(e){ card.innerHTML=`<h3>Search stopped</h3><p class="hint">${esc(e.message)}</p><div class="row" style="justify-content:flex-end"><button class="btn pri" onclick="this.closest('.modal').remove()">Close</button></div>`; delete m.dataset.busy; return; }
+    const lg=card.querySelector('#aiLog'); if(lg){ lg.innerHTML=j.log.map(x=>`<div>• ${esc(x)}</div>`).join('')||'<div>Starting…</div>'; lg.scrollTop=1e6; }
+    if(j.status==='running') return setTimeout(tick,2000);
+    delete m.dataset.busy;
+    if(j.status==='cancelled' || stopped){ m.remove(); return; }
+    if(j.status==='error'){ card.innerHTML=`<h3>Could not make the shortlist</h3><div class="flag bad">${esc(j.error)}</div><div class="ailog">${j.log.map(x=>`<div>• ${esc(x)}</div>`).join('')}</div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" onclick="this.closest('.modal').remove()">Close</button><button class="btn pri" onclick="this.closest('.modal').remove();aiShortlistOpen()">Try again</button></div>`; return; }
+    aiResults(m, j.results||[], sid, j.stats, j.log);
+  };
+  setTimeout(tick,1500);
+}
+function aiResults(m, R, sid, stats, log){
+  const card=m.querySelector('.card');
+  const pill=e=>`<span class="pill ${e==='Yes'?'ok':e==='No'?'bad':'warn'}">${esc(e)}</span>`;
+  const dl=r=>{ if(!r.deadline) return `<span class="pill warn" title="${esc(r.deadlineNote)}">Not confirmed</span>`; const d=daysLeft(r.deadline); return `${esc(r.deadline)}<br><span class="pill ${d<0?'grey':d<=14?'bad':d<=45?'warn':'ok'}">${d<0?'Passed':d+' days left'}</span>`; };
+  card.innerHTML=`<h3>✨ ${R.length} universities found — sorted by deadline</h3>
+    <p class="hint">Tick the ones you want and click <b>Add to shortlist</b>. “Not confirmed” means the official page did not state it — check it yourself on the website.</p>
+    ${stats?`<div class="flag ${stats.found<stats.asked||stats.unchecked.length?'warn':'ok'}" style="margin-bottom:10px">You asked for <b>${stats.asked}</b>, found <b>${stats.found}</b>.${stats.skipped.length?` Skipped because they are on your restricted list: ${esc(stats.skipped.join(', '))}.`:''}${stats.unchecked.length?` Website could not be read (check yourself): ${esc(stats.unchecked.join(', '))}.`:''}${stats.found<stats.asked?' The AI could not find more that fit — try a broader instruction (e.g. other cities, higher budget).':''}</div>`:''}
+    ${log&&log.length?`<details style="margin-bottom:8px"><summary style="cursor:pointer;font-size:12px;color:var(--muted)">Show search details</summary><div class="ailog">${log.map(x=>`<div>• ${esc(x)}</div>`).join('')}</div></details>`:''}
+    <div style="overflow:auto"><table class="ai"><tr><th><input type="checkbox" id="aiAll" checked></th><th>University</th><th>Course</th><th>Deadline</th><th>Tuition / yr</th><th>App fee</th><th>Requirements</th><th>Eligible?</th><th>Source</th></tr>
+    ${R.map((r,i)=>{ const d=daysLeft(r.deadline); const on=r.eligible!=='No' && !(d!==null && d<0); return `<tr>
+      <td><input type="checkbox" class="aiPick" data-i="${i}" ${on?'checked':''}></td>
+      <td><b>${esc(r.uni)}</b>${r.unchecked?' <span class="pill warn">check yourself</span>':''}${r.why?`<br><small>${esc(r.why)}</small>`:''}</td><td>${esc(r.course)}${r.intake?`<br><small>${esc(r.intake)}</small>`:''}</td>
+      <td>${dl(r)}</td><td>${esc(r.fee)}</td><td>${esc(r.appFee)}</td><td><small>${esc(r.req)}</small></td>
+      <td>${pill(r.eligible)}${r.reason?`<br><small>${esc(r.reason)}</small>`:''}</td>
+      <td>${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">open ↗</a>`:'—'}</td></tr>`; }).join('')}</table></div>
+    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" onclick="this.closest('.modal').remove();aiShortlistOpen()">↺ Search again</button><button class="btn pri" id="aiAdd">Add to shortlist</button></div>`;
+  card.querySelector('#aiAll').onchange=e=>card.querySelectorAll('.aiPick').forEach(c=>c.checked=e.target.checked);
+  card.querySelector('#aiAdd').onclick=()=>{
+    const s=db.students.find(x=>x.id===sid); if(!s) return;
+    const have=new Set(s.shortlist.map(u=>(u.uni+'|'+u.course).toLowerCase()));
+    let n=0;
+    card.querySelectorAll('.aiPick:checked').forEach(c=>{
+      const r=R[+c.dataset.i]; const k=(r.uni+'|'+r.course).toLowerCase(); if(have.has(k)) return; have.add(k);
+      s.shortlist.push({country:r.country, uni:r.uni, course:r.course, intake:r.intake, deadline:r.deadline, fee:r.fee, appFee:r.appFee, req:r.req, link:r.link,
+        apply:false, status:'Not started', notes:`AI check: eligible ${r.eligible}${r.reason?' — '+r.reason:''}. Deadline: ${r.deadline||r.deadlineNote}. Source: ${r.source||r.link||'-'}`});
+      n++;
+    });
+    m.remove(); if(view.id===sid){ save(); render(); } else { dirty.add(sid); flushSaves(); }
+    toast(n?`${n} universit${n>1?'ies':'y'} added to the shortlist`:'Nothing new to add');
+  };
+}
+
+/* ---------- Team & Backup ---------- */
+function teamPage(){
+  return `<div class="grid2" style="align-items:start"><div class="card"><h3>Admin team</h3><p class="hint">Admins see and edit every student and every step.</p>
+     <div id="adminList" class="empty" style="padding:16px">Loading…</div>
+     <h4 style="margin:16px 0 8px">Add team member</h4>
+     <div class="grid3"><label class="f"><span>Name</span><input id="aN"></label><label class="f"><span>Username</span><input id="aU" autocapitalize="off"></label><label class="f"><span>Password</span><input id="aP"></label></div>
+     <div class="err" id="aE"></div><button class="btn pri" onclick="addAdmin()">+ Add admin</button></div>
+   <div class="card"><h3>Backup</h3><p class="hint">All data is saved in the PostgreSQL database. A backup file is still a good idea. Note: uploaded PDFs are not inside this .json file — they stay in the database (table <b>nexted_files</b>).</p>
+     <div class="row"><button class="btn pri" onclick="exportData()">⬇ Download backup (.json)</button>
+     <label class="btn">⬆ Restore / import backup<input type="file" accept=".json" hidden onchange="importData(this)"></label></div>
+     <p class="hint" style="margin-top:12px">Restore replaces ALL current students. You can also import a backup from the old browser-only version (Export button) — each student gets a username; use “Reset password” on their page to create their login.</p></div></div>`;
+}
+async function loadTeam(){
+  try{
+    const A=await api('GET','admins'); const el=document.getElementById('adminList'); if(!el) return;
+    el.className=''; el.innerHTML=`<table><tr><th>Name</th><th>Username</th><th></th></tr>${A.map(a=>`<tr><td><b>${esc(a.name)}</b>${a.id===ME.id?' <span class="pill">you</span>':''}</td><td>@${esc(a.username)}</td><td>${a.id===ME.id?'':`<button class="btn ghost sm" onclick="removeAdmin('${a.id}')">Remove</button>`}</td></tr>`).join('')}</table>`;
+  }catch(e){ toast(e.message); }
+}
+async function addAdmin(){
+  try{ await api('POST','admins',{name:document.getElementById('aN').value.trim(),username:document.getElementById('aU').value,password:document.getElementById('aP').value}); toast('Admin added'); render(); }
+  catch(e){ document.getElementById('aE').textContent=e.message; }
+}
+async function removeAdmin(id){ if(!confirm('Remove this admin? They will no longer be able to log in.')) return; try{ await api('DELETE','admins/'+id); render(); }catch(e){ toast(e.message); } }
+async function exportData(){
+  try{ await flushSaves(); const d=await api('GET','export'); const b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=`nexted-application-desk-${today()}.json`; document.body.appendChild(a); a.click(); a.remove(); toast('Backup downloaded'); }
+  catch(e){ toast(e.message); }
+}
+function importData(el){
+  const f=el.files[0]; if(!f) return; const r=new FileReader();
+  r.onload=async()=>{
+    try{
+      const d=JSON.parse(r.result); if(!Array.isArray(d.students)) throw new Error('Invalid backup file');
+      if(!confirm(`Import ${d.students.length} student(s)? This REPLACES all current students${Array.isArray(d.admins)&&d.admins.length?' and admins':''}.`)) return;
+      await api('POST','import',d); toast('Imported');
+      if(Array.isArray(d.admins)&&d.admins.length){ logoutLocal(); toast('Imported — please log in again'); return; }
+      db.students=await api('GET','students'); go('dash');
+    }catch(e){ toast(e.message||'Invalid backup file'); }
+    el.value='';
+  };
+  r.readAsText(f);
+}
+
+/* ---------- Student portal ---------- */
+function studentForm(){ return stQ(MINE); }
+async function submitForm(){
+  const q=MINE.q||{}; const miss=[['fullName','Full name'],['phone','Phone'],['email','Email']].filter(x=>!(q[x[0]]||'').trim()).map(x=>x[1]);
+  if(miss.length) return toast('Please fill: '+miss.join(', '));
+  const empty=Q.flatMap(x=>x.f).filter(f=>!(q[f[0]]||'').trim()).length;
+  if(!confirm((empty?`${empty} question(s) are still empty. If a question does not apply, write "Not applicable".\n\n`:'')+'Submit your form? After submitting you cannot edit it yourself.')) return;
+  if(await saveMine(true)){ toast('Form submitted — thank you!'); render(); window.scrollTo(0,0); }
+}
+function studentCV(){
+  const s=MINE;
+  if(!s.cv) return `<div class="card"><h3>Check your CV</h3><div class="empty">Your CV is not ready yet. Your NextED counsellor will share it here for you to check.</div></div>`;
+  const st=s.review.status;
+  return `<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="margin:0">Check your CV</h3><button class="btn" onclick="printCv(MINE)">🖨 Print / Save PDF</button></div>
+    ${st==='Sent to student'?'<p class="hint">Please read your CV carefully — names, dates, results, spellings. Then approve it, or tell us what to change.</p>':''}
+    ${st==='Approved by student'?`<div class="flag ok">✓ You approved this CV${s.review.approved?' on '+esc(s.review.approved):''}. Thank you!</div>`:''}
+    ${st==='Changes requested'?`<div class="flag warn">You asked for changes: “${esc(s.review.comments)}”. Your counsellor is updating the CV and will send it again.</div>`:''}
+    <div style="overflow:auto;margin:12px 0">${cvHTML(s)}</div>
+    ${st==='Sent to student'?`${field('Comment (required if you want changes)', `<textarea id="cvC" rows="3" placeholder="e.g. My HSC result is 4.83, not 4.38. Please add my volunteering at Red Crescent."></textarea>`)}
+      <div class="row"><button class="btn ok" onclick="cvDecide('approve')">✓ Approve CV</button><button class="btn" style="color:var(--bad);border-color:#f3b4b4" onclick="cvDecide('changes')">Request changes</button></div>`:''}
+  </div>`;
+}
+async function cvDecide(d){
+  const c=document.getElementById('cvC').value;
+  if(d!=='approve' && !c.trim()) return toast('Please write what should change');
+  if(d==='approve' && !confirm('Approve this CV?')) return;
+  try{ MINE=await api('POST','mine/cv-decision',{decision:d,comment:c}); toast(d==='approve'?'CV approved — thank you!':'Sent to your counsellor'); render(); }catch(e){ toast(e.message); }
+}
+
+/* ---------- Start ---------- */
+async function boot(){
+  if(location.protocol==='file:'){
+    document.getElementById('app').innerHTML=`<div class="loginwrap"><div class="card"><h3>Start the app from VS Code</h3><p class="hint">This file needs its server and database. In VS Code open the folder, then in the Terminal run:</p><pre class="copy">npm install\nnpm run db:setup\nnpm run dev</pre><p class="hint">Chrome opens at http://localhost:3000</p></div></div>`; return;
+  }
+  try{
+    const st=await api('GET','status'); SETUP=st.setupNeeded;
+    if(!SETUP && localStorage.getItem(TKEY)){
+      try{ ME=(await api('GET','me')).user; if(ME.role==='student') MINE=await api('GET','mine'); else db.students=await api('GET','students'); }
+      catch(e){ ME=null; }
+    }
+  }catch(e){
+    document.getElementById('app').innerHTML=`<div class="loginwrap"><div class="card"><h3>Server not reachable</h3><p class="hint">${esc(e.message)}. Is <b>npm run dev</b> still running in VS Code?</p><button class="btn pri" onclick="location.reload()">Try again</button></div></div>`; return;
+  }
+  render();
+}
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+# Universities that must never be suggested (one per line). Lines starting with # are ignored.
+# You can also put a CSV file in this folder whose name contains "restrict" (first column = university name).
